@@ -10,7 +10,7 @@ The recommended install method. These scripts install system dependencies, pytho
 
 - If you opted out of app config, make sure to edit the config file at `Project/data/config.ini`
 
-- When installer finishes it navigate to `Project` root and open a command console.
+- When installer finishes, navigate to `Project` root and open a command console.
 
 - Run app `python main.py`
 
