@@ -2,7 +2,7 @@
 The recommended install method. These scripts install system dependencies, python, pip requirements and walks you through configuring the app.
 
 ## Windows
-*Tested on Windows 10/11*
+**Tested on Windows 10/11**
 
 - Download the latest release and extract to your desired location.
 
@@ -17,22 +17,37 @@ The recommended install method. These scripts install system dependencies, pytho
 - To create a system service, see [LINK TO WINDOWS SERVICES]
 
 ## Linux
-*Tested on Fedora Desktop KDE, Fedora Workstation, Fedora Kinoite, Fedora Silverblue, Fedora Bazzite, Debian, Ubuntu & Mint.*
+**Tested on Fedora Desktop KDE, Fedora Workstation, Fedora Kinoite, Fedora Silverblue, Fedora Bazzite, Debian, Ubuntu & Mint.**
 
-*Supports native, venv, toolbox and rpm-ostree installs.*
+Supports native, venv, toolbox and rpm-ostree installs.
 
-*If your distro isn't listed, there's chance the installer will still run if it's debian or fedora based. Otherwise continue with [link to manual install].*
+> *If your distro isn't listed, there's chance the installer will still run if it's debian or fedora based. Otherwise continue with [link to manual install].*
 
 ### Prepare system
-- **Debian:** `sudo apt update && sudo apt upgrade -y && sudo apt install git`
+- **Debian:** 
+```bash
+sudo apt update && sudo apt upgrade -y && sudo apt install git
+```
 
-- **Fedora (non-immutable):** `sudo dnf update && sudo dnf upgrade -y && sudo dnf install git`
+- **Fedora (non-immutable):** 
+```bash
+sudo dnf update && sudo dnf upgrade -y && sudo dnf install git
+```
 
 ### Download & Install
-- **Download:** `git clone https://github.com/rig0/hass-desktop-agent.git ~/Agent`
+- **Download:** 
+```bash
+git clone https://github.com/rig0/hass-desktop-agent.git ~/Agent
+```
 
-- **Move to script dir:** `cd ~/Agent/helpers`
+- **Move to script dir:** 
+```bash
+cd ~/Agent/helpers
+```
 
-- **Run installer:** `chmod +x ./linux_installer.sh && ./linux_installer.sh`
+- **Run installer:** 
+```bash
+chmod +x ./linux_installer.sh && ./linux_installer.sh
+```
 
 - To create a system service, see [LINK TO LINUX SERVICE]
