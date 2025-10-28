@@ -1,4 +1,4 @@
-# Desktop Agent for Home Assistant
+# Overview
 
 A lightweight desktop agent that integrates your PC with [Home Assistant](https://www.home-assistant.io/) using **MQTT**.  
 It publishes live system metrics, exposes a simple API, and lets you run custom commands remotely.
