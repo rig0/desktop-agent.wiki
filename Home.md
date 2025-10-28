@@ -7,12 +7,13 @@ It publishes live system metrics, exposes a simple API, and lets you run custom 
 
 ## Features
 
-- **System monitoring**: CPU, memory, and other stats sent to Home Assistant via MQTT.
+- **System monitoring**: CPU, memory, storage, and other stats sent to Home Assistant via MQTT.
+- **Remote commands**: Define and trigger your own scripts/commands remotely.
+- **Built-in API**: Fetch system info or run commands via HTTP.
 - **Media agent**: Now playing info. Title, artist, album and thumbnail via MQTT.
+- **Game agent**: Current game info. Cover, artwork, playtime and game details via MQTT.
+- **Auto updater**: Optional auto updates
 - **Home Assistant auto-discovery**: Device and sensors show up automatically if MQTT discovery is enabled.
-- **Built-in API**: Fetch system info over HTTP.
-- **Custom commands**: Define and trigger your own scripts/commands remotely.
-- **Auto Updater**: Optional auto updates
 
 ---
 
@@ -21,6 +22,13 @@ It publishes live system metrics, exposes a simple API, and lets you run custom 
 
 ---
 
+## Requirements
+- Computer (or server) to monitor
+- Home Assistant instance to send stats to
+
+---
+
 ## Supported operating systems
 - Windows
 - Linux
+
