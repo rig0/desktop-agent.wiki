@@ -18,3 +18,9 @@ It publishes live system metrics, exposes a simple API, and lets you run custom 
 
 ## Preview 
 (add example screenshots)
+
+---
+
+## Supported operating systems
+- Windows
+- Linux
