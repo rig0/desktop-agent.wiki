@@ -28,7 +28,7 @@ It publishes live system metrics, exposes a simple API, and lets you run custom 
 
 ---
 
-## Supported operating systems
+## Supported OS
 - Windows
 - Linux
 
