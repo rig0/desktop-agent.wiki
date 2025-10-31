@@ -16,11 +16,11 @@ It publishes live system metrics, exposes a simple API, and lets you run custom 
 
 
 ## Preview 
-
 ![Preview-1](https://i.imgur.com/I1aVpah.png) 
 
 ![Preview-2](https://i.imgur.com/TPpXODN.png)
 
+> These dashboards were created using apexcharts-card, vertical-stack-in-card, mushroom-template-card, mushroom-chips-card, mini-graph-card and home assistant native cards. 
 
 ## Requirements
 - **Computer** to monitor and send commands to.
