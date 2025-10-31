@@ -30,3 +30,11 @@ It publishes live system metrics, exposes a simple API, and lets you run custom 
 ## Supported OS
 - Windows
 - Linux
+
+
+## Quick Start
+- [Getting Started](Getting-Started)
+- [Installation](Installation)
+- [Configuration Guide](Configuration)
+- [System Services Setup](System-Services)
+- [Modules Overview](Modules)
