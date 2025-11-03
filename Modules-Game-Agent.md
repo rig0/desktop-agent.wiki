@@ -20,6 +20,12 @@ client_id = your_igdb_client_id
 token = your_igdb_access_token
 ```
 
+## IGDB API key
+
+You need to create a igdb.com account and fill your API credentials before enabling the game agent.
+
+See [IGDB - Account Creation & Authentication](https://api-docs.igdb.com/#authentication)
+
 ## How it works
 1. The game agent polls a file named `current_game` inside `desktop-agent/data/game_agent` for a game name.
 2. Requests game metadata from IGDB's servers.
@@ -46,11 +52,6 @@ lutris_steam_tracker.py
 
 > We use a different method for steam games because Lutris has limitations with detecting proton games correctly.
 
-## IGDB API key
-
-You need to create a igdb.com account and fill your api credentials before enabling the game agent.
-
-See [IGDB - Account Creation & Authentication](https://api-docs.igdb.com/#authentication)
 
 ## Example card
 ![Preview-1](https://i.imgur.com/VDKl67n.png) 
