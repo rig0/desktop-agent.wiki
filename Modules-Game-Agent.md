@@ -41,7 +41,7 @@ lutris_post.sh
 lutris_steam_tracker.py
 ```
 **Usage**
-- For emulator and native games: Set `lutris_pre.sh` as *Pre-launch Script* and `lutris_pre.sh` as *Post-exit Script*
+- For emulator and native games: Set `lutris_pre.sh` as *Pre-launch Script* and `lutris_post.sh` as *Post-exit Script*
 - For steam proton games: Set `lutris_steam_tracker.py` as *Pre-launch Script*
 
 > We use a different method for steam games because Lutris has limitations with detecting proton games correctly.
