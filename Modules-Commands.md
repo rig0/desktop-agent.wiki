@@ -152,4 +152,25 @@ Result:
 }
 ```
 
+### Running a command via Home Assistant
+
+Test with developer tools `Developer Tools > Actions > mqtt.publish`
+```yaml
+action: mqtt.publish
+data:
+  topic: desktop/my-pc/run
+  payload: "{\"command\": \"command_name\"}"
+  qos: 1
+```
+
 > Commands module must be enabled and command must be defined in `commands.ini` in order for commands to run.
+
+### Notes
+- On some Linux systems you may need to give your user password-less sudo access to shutdown commands if you wish to use them.
+```bash
+# Edit your sudoers file
+sudo visudo
+
+# Add this line to the end of the file
+youruser ALL=(ALL) NOPASSWD: /bin/systemctl reboot, /bin/systemctl poweroff /bin/systemctl shutdown
+```

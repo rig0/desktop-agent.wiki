@@ -71,6 +71,7 @@ password = password
 
 ## Notes
 - The GPU sensors only populate on systems with a GPU.
-- The number of temperature sensors on windows systems seem to be limited
+- The number of temperature sensors on Windows systems seem to be limited
+- On some Linux systems, the agent populates tons of temp sensors with ugly names. Needs work (filtering and parsing). 
 - All temps are in Celsius
 - Hard drive detection only looks for your OS drive. On Linux systems, it looks for `/var/home`, `/home`, `/run/host/var/home`, `/` in that order.
