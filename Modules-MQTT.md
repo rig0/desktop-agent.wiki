@@ -98,4 +98,16 @@ Result:
 }
 ```
 
+### Home Assistant Example
+
+Test with developer tools `Developer Tools > Actions > mqtt.publish`
+
+```yaml
+action: mqtt.publish
+data:
+  topic: desktop/my-pc/run
+  payload: "{\"command\": \"command_name\"}"
+  qos: 1
+```
+
 > Commands module must be enabled and command must be defined in `commands.ini`. See [Commands](Modules-Commands)
