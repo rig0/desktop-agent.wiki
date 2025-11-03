@@ -5,9 +5,9 @@
 - [ ] Home Assistant
 - [ ] MQTT broker running in Home Assistant
 
-If you haven't set up a broker, see [MQTT Broker Setup](home-assistant) (to do)
+If you haven't yet set up a broker, see [Setting up a broker](https://www.home-assistant.io/integrations/mqtt#setting-up-a-broker)
 
-It's recommended to have it set up before installing the **Desktop Agent** on your PC.
+It's required to have it set up before installing the **Desktop Agent** on your PC.
 
 ## Installing
 
