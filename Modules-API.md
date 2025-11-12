@@ -1,31 +1,98 @@
-# API 
+# API
 
 ## Overview
-An optional module that sends system info and receives commands via REST API.
+The REST API module provides HTTP access to Desktop Agent's system information and command execution capabilities. It offers an alternative to MQTT for external integrations and supports secure authentication.
 
 ## Features
-- Fetch system info via GET REST requests
-- Run whitelisted commands via POST REST requests
+- **System status endpoint**: Query real-time system metrics via GET requests
+- **Command execution endpoint**: Execute whitelisted commands via POST requests
+- **Bearer token authentication**: Secure API access with token-based auth
+- **Security headers**: Built-in security headers (X-Content-Type-Options, X-Frame-Options, X-XSS-Protection)
+- **Multiple auth methods**: Header or query parameter authentication
+- **Audit logging**: All API access logged with IP addresses
+- **JSON responses**: Standard JSON format for all endpoints
 
+## Security
 
-## Configuration
-The relevant `config.ini` section:
+### Authentication
+
+The API supports Bearer token authentication for secure access. **Using authentication is HIGHLY RECOMMENDED** - without it, anyone with network access can access your API.
+
+**Generate a secure token**:
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+**Configure in config.ini**:
 ```ini
 [api]
 port = 5555
+auth_token = your_generated_token_here
 ```
-the default port is `5555` but you can override it in this section of the config
+
+### Authentication Methods
+
+**Method 1: Authorization Header (Recommended)**:
+```bash
+curl -H "Authorization: Bearer your_token_here" http://localhost:5555/status
+```
+
+**Method 2: Query Parameter**:
+```bash
+curl http://localhost:5555/status?auth_token=your_token_here
+```
+
+### Security Features
+
+1. **Constant-time token comparison**: Prevents timing attacks
+2. **Failed attempt logging**: All unauthorized attempts logged with IP
+3. **Security headers**: Protection against XSS, clickjacking, MIME sniffing
+4. **Backward compatibility**: Works without auth but logs warnings
+
+**Without authentication configured**:
+- API still functions (backward compatibility)
+- Warning logged for each request
+- NOT recommended for production use
+
+## Configuration
+
+### Enable in config.ini
+```ini
+[modules]
+api = true
+
+[api]
+port = 5555
+auth_token = your_secure_token_here
+```
+
+### Configuration Options
+
+- **port**: Port number for API server (default: 5555)
+- **auth_token**: Bearer token for authentication (leave empty to disable, not recommended)
 
 
-## Examples
+## API Endpoints
 
-### Fetch system status
-GET:
+### GET /status
+Returns current system information including CPU, memory, disk, network, GPU, and temperature sensors.
+
+**Without authentication**:
 ```bash
 curl http://localhost:5555/status
 ```
 
-Response:
+**With authentication (header)**:
+```bash
+curl -H "Authorization: Bearer your_token_here" http://localhost:5555/status
+```
+
+**With authentication (query param)**:
+```bash
+curl "http://localhost:5555/status?auth_token=your_token_here"
+```
+
+**Response**:
 ```json
 {
     "coretemp_Core 0": 45.0,
@@ -65,15 +132,37 @@ Response:
 
 ```
 
-### Running a command
-POST:
+### POST /run
+Executes a predefined command from commands.ini. Requires commands module to be enabled.
+
+**Without authentication**:
 ```bash
 curl -X POST http://localhost:5555/run \
      -H "Content-Type: application/json" \
      -d '{"command": "command_name"}'
 ```
 
-Result:
+**With authentication (header)**:
+```bash
+curl -X POST http://localhost:5555/run \
+     -H "Authorization: Bearer your_token_here" \
+     -H "Content-Type: application/json" \
+     -d '{"command": "command_name"}'
+```
+
+**With authentication (query param)**:
+```bash
+curl -X POST "http://localhost:5555/run?auth_token=your_token_here" \
+     -H "Content-Type: application/json" \
+     -d '{"command": "command_name"}'
+```
+
+**Request payload**:
+```json
+{"command": "command_name"}
+```
+
+**Success response**:
 ```json
 {
   "success": true,
@@ -81,4 +170,155 @@ Result:
 }
 ```
 
-> Commands module must be enabled and command must be defined in `commands.ini`. See [Commands](Modules-Commands)
+**Failure responses**:
+```json
+{
+  "success": false,
+  "output": "Command 'command_name' failed to start."
+}
+```
+
+```json
+{
+  "success": false,
+  "output": "Command 'command_name' not allowed."
+}
+```
+
+**Authentication error** (401 Unauthorized):
+```json
+{
+  "error": "Unauthorized",
+  "message": "Valid authentication token required. Use 'Authorization: Bearer <token>' header or '?auth_token=<token>' query parameter."
+}
+```
+
+## Integration Examples
+
+### Python Requests
+```python
+import requests
+
+# Configuration
+API_URL = "http://localhost:5555"
+AUTH_TOKEN = "your_token_here"
+HEADERS = {
+    "Authorization": f"Bearer {AUTH_TOKEN}",
+    "Content-Type": "application/json"
+}
+
+# Get system status
+response = requests.get(f"{API_URL}/status", headers=HEADERS)
+status = response.json()
+print(f"CPU Usage: {status['cpu_usage']}%")
+
+# Execute command
+payload = {"command": "reboot"}
+response = requests.post(f"{API_URL}/run", json=payload, headers=HEADERS)
+result = response.json()
+print(result["output"])
+```
+
+### Home Assistant REST Platform
+```yaml
+# configuration.yaml
+sensor:
+  - platform: rest
+    name: "Desktop CPU"
+    resource: "http://desktop-ip:5555/status?auth_token=your_token_here"
+    value_template: "{{ value_json.cpu_usage }}"
+    unit_of_measurement: "%"
+    scan_interval: 10
+
+  - platform: rest
+    name: "Desktop Memory"
+    resource: "http://desktop-ip:5555/status?auth_token=your_token_here"
+    value_template: "{{ value_json.memory_usage }}"
+    unit_of_measurement: "%"
+    scan_interval: 10
+```
+
+### Home Assistant RESTful Command
+```yaml
+# configuration.yaml
+rest_command:
+  desktop_reboot:
+    url: "http://desktop-ip:5555/run?auth_token=your_token_here"
+    method: POST
+    headers:
+      Content-Type: "application/json"
+    payload: '{"command": "reboot"}'
+
+  desktop_shutdown:
+    url: "http://desktop-ip:5555/run?auth_token=your_token_here"
+    method: POST
+    headers:
+      Content-Type: "application/json"
+    payload: '{"command": "shutdown"}'
+```
+
+### JavaScript/Node.js
+```javascript
+const axios = require('axios');
+
+const API_URL = 'http://localhost:5555';
+const AUTH_TOKEN = 'your_token_here';
+
+// Get system status
+async function getStatus() {
+  const response = await axios.get(`${API_URL}/status`, {
+    headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+  });
+  console.log(`CPU: ${response.data.cpu_usage}%`);
+}
+
+// Execute command
+async function runCommand(command) {
+  const response = await axios.post(`${API_URL}/run`,
+    { command: command },
+    { headers: {
+      'Authorization': `Bearer ${AUTH_TOKEN}`,
+      'Content-Type': 'application/json'
+    }}
+  );
+  console.log(response.data.output);
+}
+```
+
+## Troubleshooting
+
+**401 Unauthorized error**:
+- Verify auth_token is correctly configured
+- Check token matches between config and request
+- Ensure no extra spaces in token
+- Try both header and query parameter methods
+
+**Connection refused**:
+- Verify API module is enabled in config.ini
+- Check API is running (check logs)
+- Verify correct port number
+- Check firewall settings
+
+**Command not executing**:
+- Verify commands module is enabled
+- Check command is defined in commands.ini
+- Review command execution logs
+- Test command via MQTT first
+
+**Empty or error response**:
+- Check Content-Type header is set
+- Verify JSON payload is valid
+- Review API server logs
+- Test with curl to isolate client issues
+
+## Security Best Practices
+
+1. **Always use authentication in production**
+2. **Generate strong, random tokens** (use provided command)
+3. **Use HTTPS/reverse proxy** for internet exposure
+4. **Restrict API access** via firewall (allow only trusted IPs)
+5. **Monitor access logs** for suspicious activity
+6. **Rotate tokens periodically**
+7. **Never commit tokens** to version control
+
+> For command configuration and security, see [Commands Module](Modules-Commands)

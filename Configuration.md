@@ -17,21 +17,53 @@ Agent/
 
 ## Config.ini
 
-Example:
+The configuration file uses INI format with multiple sections for different aspects of the application.
+
+### Complete Example:
 ```ini
-; Set device name for home assistant and how often it sends information (seconds)
+; ================== DESKTOP AGENT CONFIG ==================
+; Documentation: https://github.com/rig0/desktop-agent/wiki
+
+; General Notes:
+; - Intervals are in seconds
+; - Optional modules are disabled by default
+; - See documentation for detailed explanations of each option
+
+; ==========================================================
+
+; [device]
+; name = Human-readable device name (e.g., "Gaming PC")
+; interval = Publishing interval in seconds for system metrics
 [device]
 name = My-PC
 interval = 10
 
-; Required!
+; [mqtt] - REQUIRED
+; broker = MQTT broker hostname or IP address
+; port = MQTT broker port (typically 1883)
+; username = MQTT authentication username
+; password = MQTT authentication password
+; max_connection_retries = Maximum connection attempts before failure (optional)
+; min_reconnect_delay = Initial reconnection delay in seconds (optional)
+; max_reconnect_delay = Maximum reconnection delay in seconds (optional)
+; connection_timeout = Timeout for initial connection in seconds (optional)
 [mqtt]
 broker = homeassistant-ip-or-hostname
 port = 1883
 username = username
 password = password
+; Optional connection settings (defaults shown):
+max_connection_retries = 10
+min_reconnect_delay = 1
+max_reconnect_delay = 60
+connection_timeout = 30
 
-; Optional
+; [modules] - Enable/disable optional features
+; api = Enable REST API server (default: false)
+; commands = Enable MQTT command execution (default: false)
+; media_agent = Enable media monitoring (default: false)
+; game_agent = Enable game monitoring (default: false)
+; updates = Enable automatic update checks (default: false)
 [modules]
 api = false
 commands = false
@@ -39,31 +71,161 @@ media_agent = false
 game_agent = false
 updates = false
 
-; Module Options
+; [api] - REST API configuration (if enabled)
+; port = API server port (default: 5555)
+; auth_token = Bearer token for API authentication (HIGHLY RECOMMENDED!)
+;
+; Security Note: Generate a secure token using:
+;   python -c "import secrets; print(secrets.token_urlsafe(32))"
+;
+; Usage:
+;   - Header: Authorization: Bearer <token>
+;   - Query param: ?auth_token=<token>
+;
+; WARNING: Without authentication, anyone with network access can access your API
 [api]
 port = 5555
+auth_token =
 
-; Channels: stable, beta, nightly(recommended for devs only)
+; [updates] - Update manager configuration (if enabled)
+; interval = Update check interval in seconds (default: 3600)
+; auto_install = Automatically install updates when available (default: false)
+; channel = Update channel: stable, beta, or nightly (default: beta)
+;
+; Channels explained:
+;   - stable: Official releases only (most stable)
+;   - beta: Pre-release versions (recommended)
+;   - nightly: Latest development version (developers only)
 [updates]
 interval = 3600
-channel = stable
+auto_install = false
+channel = beta
 
-; Required for game_agent
+; [igdb] - IGDB API credentials (required for game_agent)
+; client_id = IGDB API client ID
+; token = IGDB API access token (not client secret!)
+;
+; Get credentials: https://api-docs.igdb.com/#authentication
 [igdb]
-client_id = your_igdb_client_id
-token = your_igdb_access_token
+client_id =
+token =
 ```
-### Notes
-- Device name should be your PC name. This will be set as the device name in Home Assistant.
-- MQTT details are **required**. App will not run without valid details.
-- Optional modules are disabled by default.
-- All intervals are in seconds.
-- If you wish to enable the game_agent, you need to create a igdb.com account and fill your api credentials beforehand. See [IGDB Authentication](https://api-docs.igdb.com/#authentication) 
+
+### Section Details
+
+#### [device] - REQUIRED
+- **name**: Device name shown in Home Assistant. Use a descriptive name for your PC.
+- **interval**: How often (in seconds) to publish system metrics. Default: 10 seconds.
+
+#### [mqtt] - REQUIRED
+Connection settings for your MQTT broker. The app will not run without valid MQTT configuration.
+
+**Required settings**:
+- **broker**: Hostname or IP address of your MQTT broker
+- **port**: MQTT broker port (typically 1883)
+- **username**: MQTT authentication username
+- **password**: MQTT authentication password
+
+**Optional connection settings** (defaults provided if omitted):
+- **max_connection_retries**: Maximum connection attempts before failure (default: 10)
+- **min_reconnect_delay**: Initial reconnection delay in seconds (default: 1)
+- **max_reconnect_delay**: Maximum reconnection delay in seconds (default: 60)
+- **connection_timeout**: Timeout for initial connection in seconds (default: 30)
+
+#### [modules] - OPTIONAL
+Enable or disable optional features. All modules are disabled by default.
+
+- **api**: Enable REST API server for HTTP access to system data and commands
+- **commands**: Enable remote command execution via MQTT or API
+- **media_agent**: Enable media playback monitoring
+- **game_agent**: Enable game monitoring with IGDB metadata
+- **updates**: Enable automatic update checks and installation
+
+#### [api] - OPTIONAL
+Configuration for the REST API server (only used if `api` module is enabled).
+
+- **port**: Port number for the API server (default: 5555)
+- **auth_token**: Bearer token for API authentication
+
+**Security Warning**: Using the API without authentication is NOT recommended. Anyone with network access to your machine can access the API endpoints. Generate a secure token using:
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Authentication methods:
+- Header: `Authorization: Bearer <token>`
+- Query parameter: `?auth_token=<token>`
+
+#### [updates] - OPTIONAL
+Configuration for the automatic update system (only used if `updates` module is enabled).
+
+- **interval**: How often to check for updates in seconds (default: 3600 - 1 hour)
+- **auto_install**: Automatically install updates when detected (default: false)
+- **channel**: Update channel to subscribe to (default: beta)
+
+**Update Channels**:
+- **stable**: Official releases only - most stable, least frequent updates
+- **beta**: Pre-release versions - recommended for most users
+- **nightly**: Latest development commits - for developers only, may be unstable
+
+#### [igdb] - REQUIRED FOR GAME AGENT
+IGDB API credentials for game metadata. Only required if `game_agent` module is enabled.
+
+- **client_id**: Your IGDB API client ID
+- **token**: Your IGDB API access token (NOT the client secret!)
+
+To get IGDB credentials:
+1. Create account at [IGDB.com](https://www.igdb.com/)
+2. Follow [IGDB Authentication Guide](https://api-docs.igdb.com/#authentication)
+3. Fill in your credentials in the config
+
+### First Run
+On first run, the app automatically creates a default `config.ini` from the template file. Edit this file with your MQTT broker details and desired settings before running the app again. 
 
 ---
 
 ## Commands.ini
-### Default
+
+The commands configuration file defines whitelisted commands that can be executed remotely via MQTT or REST API. This whitelist approach ensures security by explicitly defining allowed commands.
+
+### Configuration Format
+```ini
+[command_name]
+cmd = <command>                    ; The command to execute (required)
+platforms = <list>                 ; Comma-separated: linux, win (optional)
+wait = <bool>                      ; Wait for completion and capture output (default: false)
+shell_features = <bool>            ; Allow shell features like pipes, redirects (default: false)
+```
+
+### Security Levels
+
+**1. Simple Commands (Secure - No Shell)**
+
+Use for basic commands that don't need shell features. These are executed securely without shell interpretation.
+```ini
+[firefox]
+cmd = firefox
+platforms = linux
+wait = false
+```
+
+**2. Commands with Shell Features (Requires Explicit Opt-in)**
+
+Required for pipes (`|`), redirects (`>`, `<`), command chains (`&&`, `;`), environment variables, or command substitution.
+
+**SECURITY WARNING**: Only use `shell_features = true` for trusted commands from safe sources.
+
+```ini
+[check_python]
+cmd = ps aux | grep python
+platforms = linux
+wait = true
+shell_features = true
+```
+
+### Built-in Commands
+The following commands are built-in and work on both Windows and Linux:
+
 ```ini
 [reboot]
 cmd = reboot
@@ -73,17 +235,67 @@ platforms = linux, win
 cmd = shutdown
 platforms = linux, win
 ```
-- The `reboot` and `shutdown` commands are built-in commands that work on both windows and linux systems.
 
-### Adding a command:
+### Configuration Options
+
+- **command_name**: Unique identifier (alphanumeric, underscore, dash only)
+- **cmd**: The command to execute (required)
+- **platforms**: Target platforms (linux, win, or both as comma-separated list)
+- **wait**:
+  - `false` (default): Launch and detach - ideal for GUI applications
+  - `true`: Wait for completion and return output - ideal for scripts
+- **shell_features**:
+  - `false` (default): Execute without shell - secure for simple commands
+  - `true`: Execute with shell features - required for pipes, redirects, etc.
+
+### Example Commands
+
 ```ini
-[command_name]
-cmd = Command to run
-platform = Which os it is intended for
-wait = If the command should wait for a response, default: false.
+; Simple GUI Application (Secure)
+[firefox]
+cmd = firefox
+platforms = linux
+wait = false
+
+; GUI App with Arguments (Secure)
+[firefox_google]
+cmd = firefox https://google.com
+platforms = linux
+wait = false
+
+; Windows Application (Secure)
+[notepad]
+cmd = notepad.exe
+platforms = win
+wait = false
+
+; Simple Script with Output (Secure)
+[check_uptime]
+cmd = uptime
+platforms = linux
+wait = true
+
+; Command with Pipes (Requires shell_features)
+[check_python]
+cmd = ps aux | grep python
+platforms = linux
+wait = true
+shell_features = true
+
+; Command with Redirect (Requires shell_features)
+[list_to_file]
+cmd = ls -la > /tmp/filelist.txt
+platforms = linux
+wait = true
+shell_features = true
 ```
-- Define unique command name inside the brackets []
-- Leave `wait` as `false` (or undefined) for gui apps. Set to `true` for scripts that return values.
 
+### Security Best Practices
 
-> For more details and examples, see [Commands](Modules-Commands#configuration)
+1. Use simple commands without `shell_features` whenever possible
+2. Only enable `shell_features` for trusted commands
+3. Validate command sources before adding to commands.ini
+4. Use platform targeting to prevent cross-platform errors
+5. Review audit logs regularly (all command executions are logged)
+
+> For more details, usage examples, and integration guides, see [Commands Module](Modules-Commands)
