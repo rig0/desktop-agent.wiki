@@ -1,41 +1,79 @@
 # Desktop Agent
 
 ## About
-Desktop Agent is a lightweight desktop monitoring tool. It collects system information from desktop computers and exposes it via MQTT and REST API for integration with [Home Assistant](https://www.home-assistant.io/) and other automation platforms.
 
+Desktop Agent is a lightweight, modular system monitoring tool designed for seamless integration with [Home Assistant](https://www.home-assistant.io/) and other automation platforms. It provides real-time system metrics, media playback monitoring, game tracking, and remote command execution through MQTT and REST API interfaces.
 
-## Features
-- **Real-time system metrics**: CPU, memory, disk, network, GPU usage and temperatures
-- **Media playback monitoring**: Track what's playing with metadata and thumbnails
-- **Game monitoring**: Detect running games with IGDB metadata integration including cover art, artwork, playtime, and game details
-- **Remote command execution**: Securely execute predefined commands via MQTT or REST API
-- **REST API**: HTTP endpoints for external integrations and system queries
-- **Automatic Home Assistant discovery**: Devices and sensors automatically appear in Home Assistant
-- **Self-updating capabilities**: Optional automatic updates with multiple release channels
-- **Modular architecture**: Enable only the features you need
+## Project Overview
 
+| | |
+|----------------------|------------------------------------------------------------------|
+| **Platform Support** | Windows, Linux |
+| **Integration** | Home Assistant (MQTT Discovery), REST API |
+| **Architecture** | Modular, thread-based monitoring with security-first design |
+| **Communication** | MQTT (primary), REST API (optional) |
+| **Language** | Python 3.10+ |
 
-## Preview 
-![Preview-1](https://i.imgur.com/I1aVpah.png) 
+## Key Features
 
-![Preview-2](https://i.imgur.com/TPpXODN.png)
+### System Monitoring
+- Real-time CPU, memory, disk, and network metrics
+- GPU usage and temperature monitoring
+- Hardware temperature sensors (CPU, GPU, drives, system)
+- Automatic Home Assistant discovery
+- Configurable polling intervals
 
-> These dashboards were created using apexcharts-card, vertical-stack-in-card, mushroom-template-card, mushroom-chips-card, mini-graph-card and home assistant native cards. 
+### Media & Entertainment
+- **Media Playback Tracking**: Monitor what's playing across browsers and media players with metadata and thumbnails
+- **Game Monitoring**: Track running games with IGDB metadata, cover art, artwork, and playtime tracking
+
+### Remote Control
+- **Command Execution**: Securely execute predefined commands via MQTT or REST API
+- **REST API**: HTTP endpoints for system queries and external integrations
+- **Multi-layered Security**: Command whitelisting, input validation, authentication
+
+### Automation Features
+- **Self-Updating**: Automatic updates with multiple release channels (stable/beta/nightly)
+- **Modular Design**: Enable only the features you need
+- **Thread-Safe**: Independent monitoring modules running concurrently
+
+## Screenshots
+
+![Desktop Agent Dashboard](https://i.imgur.com/I1aVpah.png)
+
+![System Monitoring View](https://i.imgur.com/TPpXODN.png)
+
+> These dashboards use apexcharts-card, vertical-stack-in-card, mushroom-template-card, mushroom-chips-card, mini-graph-card, and Home Assistant native cards.
 
 ## Requirements
-- **Computer** to monitor and send commands to.
-- **Home Assistant** instance with **MQTT broker** running to receive info.
 
+- **Computer** to monitor (Windows or Linux)
+- **Home Assistant** instance with MQTT broker configured
+- **MQTT Broker** running (built-in or external)
 
-## Supported OS
-- Windows
-- Linux
+## Documentation
 
+### Getting Started
+- [Getting Started](Getting-Started) - Quick start checklist and overview
+- [Installation](Installation) - Installation instructions for Windows and Linux
+- [Configuration](Configuration) - Complete configuration reference
+- [System Services](System-Services) - Set up autostart on boot
 
-## Quick Start
-- [Getting Started](Getting-Started)
-- [Installation](Installation)
-- [Configuration Guide](Configuration)
-- [System Services Setup](System-Services)
-- [Modules Overview](Modules)
-- [Architecture Documentation](Architecture)
+### Reference
+- [Architecture](Architecture) - Technical architecture and design documentation
+- [Modules](Modules) - Overview of available modules
+  - [Desktop Monitor](Modules-Desktop-Agent) - System metrics monitoring
+  - [MQTT](Modules-MQTT) - MQTT communication and topics
+  - [Media Agent](Modules-Media-Agent) - Media playback tracking
+  - [Game Agent](Modules-Game-Agent) - Game monitoring with IGDB
+  - [Commands](Modules-Commands) - Remote command execution
+  - [API](Modules-API) - REST API endpoints
+  - [Updates](Modules-Updates) - Automatic update system
+
+## Quick Links
+
+**New Users**: Start with [Getting Started](Getting-Started) → [Installation](Installation) → [Configuration](Configuration)
+
+**Developers**: See [Architecture](Architecture) for technical details and design decisions
+
+**Troubleshooting**: Check logs in `data/` directory and review module-specific documentation

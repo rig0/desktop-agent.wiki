@@ -9,6 +9,15 @@ An optional module that sends media metadata via [MQTT](Modules-MQTT).
 - Serves Playback State, Title, Artist/Source, Album and Thumbnail
 - Optional custom thumbnail override for media that doesn't provide one
 
+## How It Works
+
+The Media Agent monitors active media players in your system:
+
+**Linux**: Uses MPRIS (Media Player Remote Interfacing Specification), the standard D-Bus interface for media players. Works with browsers, Spotify, VLC, and most media applications.
+
+**Windows**: Uses Windows Media Control APIs to detect and monitor media sessions from browsers, media players, and other applications.
+
+The agent polls for media changes and publishes updates to MQTT topics when playback state or metadata changes.
 
 ## Configuration
 The relevant `config.ini` section:

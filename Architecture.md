@@ -13,6 +13,26 @@ Desktop Agent follows a modular, layered architecture that separates concerns an
 5. **Security First**: Security is built into the design, not added later
 6. **Thread Safety**: All monitoring modules run safely in separate threads
 
+## Design Rationale
+
+Key architectural decisions and their reasoning:
+
+**Collectors vs Monitors Separation**
+- Collectors are pure data-gathering functions without I/O dependencies
+- Enables isolated testing without MQTT or network requirements
+- Monitors handle publishing logic and infrastructure concerns
+
+**Thread-Based Concurrency**
+- Blocking sensor APIs and MQTT client require thread-based approach
+- Independent monitoring intervals for different data sources
+- Simpler coordination than async for this use case
+
+**MQTT Over HTTP-Only**
+- Real-time push updates vs polling overhead
+- Native Home Assistant integration via MQTT discovery
+- Lower bandwidth and latency for continuous monitoring
+- REST API provided as optional supplement
+
 ## Architectural Layers
 
 ```
@@ -97,7 +117,7 @@ Foundation infrastructure used throughout the application.
 
 Responsible for gathering data without any publishing logic.
 
-**system.py** - System Information
+**desktop.py** - System Information
 - Collects CPU, memory, disk, network metrics
 - Reads temperature sensors
 - Queries GPU information
@@ -110,7 +130,7 @@ Responsible for gathering data without any publishing logic.
 - Caches game data and artwork
 
 **media.py** - Media Playback
-- Monitors media players via MPRIS (Linux) or Windows APIs
+- Monitors media players via MPRIS (Linux media player standard) or Windows APIs
 - Extracts playback metadata (title, artist, album)
 - Retrieves media thumbnails/artwork
 - Detects playback state changes
@@ -184,7 +204,7 @@ Shared utilities used across multiple modules.
 - Game playtime queries
 
 **igdb.py** - IGDB Integration
-- IGDB API client
+- IGDB (Internet Game Database) API client
 - Game metadata fetching
 - Artwork downloading
 
@@ -200,8 +220,9 @@ Shared utilities used across multiple modules.
 2. Every N seconds (PUBLISH_INT):
    a. Calls SystemInfoCollector.collect()
    b. Receives system metrics dictionary
-   c. Publishes to MQTT via MessageBroker
-   d. Updates HA discovery if needed
+   c. Publishes combined JSON to status topic
+   d. Publishes each metric to individual state topics
+   e. Updates HA discovery for dynamic sensors if needed
 3. Repeat until stop signal received
 ```
 
@@ -271,7 +292,7 @@ Main Thread
 
 ### Thread Coordination
 
-**Stop Events**: Each thread receives a `threading.Event` for clean shutdown
+**Stop Events**: Threads use `threading.Event` for clean shutdown coordination
 ```python
 stop_event = threading.Event()
 # Thread checks: if stop_event.is_set(): break
@@ -317,7 +338,7 @@ exit_flag = threading.Event()  # Set on SIGINT/SIGTERM
 5. Monitors resume publishing when reconnected
 ```
 
-**Last Will and Testament (LWT)**:
+**Last Will and Testament (LWT)** - MQTT feature for connection status:
 ```python
 topic: desktop/{device_id}/availability
 payload: "offline"
@@ -366,9 +387,8 @@ retained: true
 ```
 desktop/{device_id}/
 ├── availability                    # Online/offline (LWT)
-├── system/
-│   ├── state                      # System state (JSON)
-│   └── attrs                      # System attributes (JSON)
+├── status                          # Combined JSON with all system metrics
+├── <sensor>/state                  # Individual sensor states (cpu_usage, memory_usage, etc.)
 ├── game/
 │   ├── state                      # Game state (playing/idle)
 │   ├── attrs                      # Game metadata (JSON)
@@ -385,16 +405,29 @@ desktop/{device_id}/
     └── install                    # Install trigger (empty payload)
 ```
 
+### Desktop Monitor Publishing
+
+The Desktop Monitor publishes system metrics using dual-publishing for backwards compatibility:
+
+1. **Combined JSON** (`status`): All system metrics in a single JSON payload
+2. **Individual states** (`<sensor>/state`): Each metric published to its own topic
+
+Example sensor topics:
+- `desktop/{device_id}/cpu_usage/state`
+- `desktop/{device_id}/memory_usage/state`
+- `desktop/{device_id}/disk_usage/state`
+- `desktop/{device_id}/gpu0_temperature_c/state`
+
 ### Topic Payload Types
 
-**State Topics** (simple strings):
+**State Topics** (simple strings or values):
 - `availability`: "online" | "offline"
-- `system/state`: "online" (always)
+- `status`: JSON with all system metrics
+- `<sensor>/state`: Individual sensor value
 - `game/state`: "playing" | "idle"
 - `media/state`: "playing" | "paused" | "stopped" | "idle"
 
 **Attribute Topics** (JSON):
-- `system/attrs`: System metrics dictionary
 - `game/attrs`: Game metadata dictionary
 - `media/attrs`: Media metadata dictionary
 
@@ -573,15 +606,10 @@ def test_desktop_monitor():
 ### Potential Improvements
 
 1. **Database Integration**: Store historical metrics
-2. **Web Dashboard**: Visual interface for monitoring
+2. **Configuration UI**: Web-based configuration
 3. **Plugin System**: Dynamic module loading
-4. **Prometheus Exporter**: Alternative to MQTT
-5. **Enhanced Caching**: Redis integration
-6. **Rate Limiting**: Protect API from abuse
-7. **Health Checks**: Self-monitoring endpoints
-8. **Configuration UI**: Web-based configuration
-9. **Multi-instance Support**: Multiple devices managed together
-10. **Alert System**: Threshold-based notifications
+4. **Rate Limiting**: Protect API from abuse
+5. **Health Checks**: Self-monitoring endpoints
 
 ## Summary
 
@@ -592,5 +620,3 @@ Desktop Agent's architecture prioritizes:
 - **Performance**: Efficient resource usage
 - **Maintainability**: Clear structure and documentation
 - **Extensibility**: Easy to add new features
-
-This architecture has been refined through multiple refactoring phases to achieve production-ready quality suitable for open source contribution.

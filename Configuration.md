@@ -73,7 +73,7 @@ updates = false
 
 ; [api] - REST API configuration (if enabled)
 ; port = API server port (default: 5555)
-; auth_token = Bearer token for API authentication (HIGHLY RECOMMENDED!)
+; auth_token = Bearer token for API authentication
 ;
 ; Security Note: Generate a secure token using:
 ;   python -c "import secrets; print(secrets.token_urlsafe(32))"
@@ -81,8 +81,6 @@ updates = false
 ; Usage:
 ;   - Header: Authorization: Bearer <token>
 ;   - Query param: ?auth_token=<token>
-;
-; WARNING: Without authentication, anyone with network access can access your API
 [api]
 port = 5555
 auth_token =
@@ -93,9 +91,9 @@ auth_token =
 ; channel = Update channel: stable, beta, or nightly (default: beta)
 ;
 ; Channels explained:
-;   - stable: Official releases only (most stable)
-;   - beta: Pre-release versions (recommended)
-;   - nightly: Latest development version (developers only)
+;   - stable: Official releases (tested and stable) - for production use
+;   - beta: Pre-release candidates (mostly stable, new features) - recommended
+;   - nightly: Development builds (may have bugs) - developers only
 [updates]
 interval = 3600
 auto_install = false
@@ -147,7 +145,10 @@ Configuration for the REST API server (only used if `api` module is enabled).
 - **port**: Port number for the API server (default: 5555)
 - **auth_token**: Bearer token for API authentication
 
-**Security Warning**: Using the API without authentication is NOT recommended. Anyone with network access to your machine can access the API endpoints. Generate a secure token using:
+> [!WARNING]
+> Using the API without authentication is NOT recommended. Anyone with network access to your machine can access the API endpoints.
+
+Generate a secure token using:
 ```bash
 python -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
@@ -164,9 +165,9 @@ Configuration for the automatic update system (only used if `updates` module is 
 - **channel**: Update channel to subscribe to (default: beta)
 
 **Update Channels**:
-- **stable**: Official releases only - most stable, least frequent updates
-- **beta**: Pre-release versions - recommended for most users
-- **nightly**: Latest development commits - for developers only, may be unstable
+- **stable**: Official releases (tested and stable) - for production use
+- **beta**: Pre-release candidates (mostly stable, new features) - recommended for most users
+- **nightly**: Development builds (may have bugs) - for developers only
 
 #### [igdb] - REQUIRED FOR GAME AGENT
 IGDB API credentials for game metadata. Only required if `game_agent` module is enabled.

@@ -114,7 +114,8 @@ wait = true
 
 Required for pipes (`|`), redirects (`>`, `<`), command chains (`&&`, `;`), environment variables, or command substitution.
 
-**SECURITY WARNING**: Only use `shell_features = true` for trusted commands from safe sources.
+> [!WARNING]
+> Only use `shell_features = true` for trusted commands from safe sources. Shell features enable powerful but potentially dangerous command execution.
 
 ```ini
 ; Command with pipe

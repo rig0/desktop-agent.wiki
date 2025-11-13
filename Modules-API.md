@@ -16,7 +16,10 @@ The REST API module provides HTTP access to Desktop Agent's system information a
 
 ### Authentication
 
-The API supports Bearer token authentication for secure access. **Using authentication is HIGHLY RECOMMENDED** - without it, anyone with network access can access your API.
+> [!IMPORTANT]
+> Using authentication is HIGHLY RECOMMENDED. Without it, anyone with network access can access your API.
+
+The API supports Bearer token authentication for secure access.
 
 **Generate a secure token**:
 ```bash

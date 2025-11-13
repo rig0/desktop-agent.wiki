@@ -4,8 +4,8 @@
 An optional module that tracks running games and sends metadata via [MQTT](Modules-MQTT).
 
 ## Features
-- Gets running games
-- Queries [IGDB](https://igdb.com) for game details 
+- Detects running games via helper scripts
+- Queries IGDB (Internet Game Database) for game details
 - Serves status, title, cover image, artwork and game metadata
 
 ## Configuration
@@ -20,9 +20,9 @@ client_id = your_igdb_client_id
 token = your_igdb_access_token
 ```
 
-## IGDB API key
+## IGDB API Key
 
-You need to create a igdb.com account and fill your API credentials before enabling the game agent.
+You need to create an IGDB.com account and fill your API credentials before enabling the game agent.
 
 See [IGDB - Account Creation & Authentication](https://api-docs.igdb.com/#authentication)
 
@@ -32,7 +32,8 @@ See [IGDB - Account Creation & Authentication](https://api-docs.igdb.com/#authen
 3. Caches images and metadata locally for subsequent calls (30 days.)
 4. Serves to Home Assistant via MQTT.
 
-> The `current_game` file needs to be modified with just the name of the game on launch. Then cleared once the game closes.
+> [!IMPORTANT]
+> The `current_game` file needs to be updated with the game name on launch and cleared when the game closes. This requires helper scripts - see below for Lutris integration.
 
 
 ## Helper scripts
@@ -48,9 +49,10 @@ lutris_steam_tracker.py
 ```
 **Usage**
 - For emulator and native games: Set `lutris_pre.sh` as *Pre-launch Script* and `lutris_post.sh` as *Post-exit Script*
-- For steam proton games: Set `lutris_steam_tracker.py` as *Pre-launch Script*
+- For Steam Proton games: Set `lutris_steam_tracker.py` as *Pre-launch Script*
 
-> We use a different method for steam games because Lutris has limitations with detecting proton games correctly.
+> [!NOTE]
+> Steam Proton games use a different script because Lutris has limitations with detecting proton games correctly. The steam tracker monitors the game process to detect when it closes.
 
 
 ## Example card

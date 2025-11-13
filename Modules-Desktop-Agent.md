@@ -1,7 +1,7 @@
-# Desktop Agent
+# Desktop Monitor
 
 ## Overview
-The core function of the app. Sends system info to Home Assistant via [MQTT](Modules-MQTT).
+The core monitoring module of Desktop Agent. Collects system metrics and publishes them to Home Assistant via [MQTT](Modules-MQTT).
 
 ## Features
 - Host name
@@ -14,7 +14,8 @@ The core function of the app. Sends system info to Home Assistant via [MQTT](Mod
 - GPU info & usage*
 - Various temperature sensors (CPU, GPU, system, drives)*
 
-> **Note:** Not always available on all systems
+> [!NOTE]
+> Not all sensors are available on all systems. GPU metrics and temperature sensors depend on hardware and driver support.
 
 ## Configuration
 The relevant `config.ini` section:

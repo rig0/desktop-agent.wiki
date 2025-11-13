@@ -71,12 +71,12 @@ channel = beta
 
 | Channel | Source | Description | Recommended For |
 |---------|--------|-------------|-----------------|
-| **stable** | GitHub Releases | Official releases only | Production environments |
-| **beta** | Git Tags | Pre-release versions | Most users (recommended) |
-| **nightly** | Latest Commit | Development versions | Developers only |
+| **stable** | GitHub Releases | Official releases (tested and stable) | Production use |
+| **beta** | Git Tags | Pre-release candidates (mostly stable, new features) | Early adopters and testers |
+| **nightly** | Latest Commit | Development builds (may have bugs) | Developers only |
 
 **Channel Details**:
-- **stable**: Most stable, tested releases. Updates less frequently but most reliable.
+- **stable**: Tested and stable official releases. Updates less frequently but most reliable.
 - **beta**: Pre-release versions with new features. Good balance of stability and features. Recommended for most users.
 - **nightly**: Bleeding edge development. May contain bugs or incomplete features. For testing and development only.
 

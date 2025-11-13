@@ -24,19 +24,40 @@ username = username
 password = password
 ```
 
-## How it works
-If you have MQTT discovery enabled in Home Assistant, the **Desktop Agent** and its sensors will appear automatically.  
+## How It Works
+
+If you have MQTT discovery enabled in Home Assistant, the **Desktop Agent** and its sensors appear automatically.
 Otherwise, you can manually configure MQTT sensors pointing to topics under:
 
 `desktop/<device_name>/`
 
-Key topics used by the agent:
-- `desktop/<device_id>/status` — full JSON payload of system info
-- `desktop/<device_id>/availability` — `online` / `offline`
-- `desktop/<device_id>/run` — accepts run command
-- `desktop/<device_id>/run_result` — returns run command result
-- `desktop/<device_id>/media/*` — media metadata (if media agent is enabled)
-- `desktop/<device_id>/game/*` — game metadata (if game agent is enabled)
+### MQTT Topics Reference
+
+**System Monitoring**:
+- `desktop/<device_id>/status` — Combined JSON with all system metrics
+- `desktop/<device_id>/<sensor>/state` — Individual sensor values (cpu_usage, memory_usage, disk_usage, etc.)
+- `desktop/<device_id>/availability` — Connection status (`online` / `offline`)
+
+The Desktop Monitor publishes system data to both the combined `status` topic and individual sensor state topics for maximum compatibility.
+
+**Commands** (if commands module enabled):
+- `desktop/<device_id>/run` — Command execution input
+- `desktop/<device_id>/run_result` — Command execution result
+
+**Media Monitoring** (if media agent enabled):
+- `desktop/<device_id>/media/state` — Playback state
+- `desktop/<device_id>/media/attrs` — Media metadata (JSON)
+- `desktop/<device_id>/media/thumbnail` — Album/media artwork (binary)
+
+**Game Monitoring** (if game agent enabled):
+- `desktop/<device_id>/game/state` — Game session state
+- `desktop/<device_id>/game/attrs` — Game metadata (JSON)
+- `desktop/<device_id>/game/cover` — Game cover image (binary)
+- `desktop/<device_id>/game/artwork` — Game artwork (binary)
+
+**Updates** (if updates module enabled):
+- `desktop/<device_id>/update/state` — Update status (JSON)
+- `desktop/<device_id>/update/install` — Trigger manual update
 
 ## Examples
 
