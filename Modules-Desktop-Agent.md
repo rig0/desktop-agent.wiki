@@ -1,4 +1,4 @@
-# Desktop Monitor
+# Desktop Agent
 
 ## Overview
 The core monitoring module of Desktop Agent. Collects system metrics and publishes them to Home Assistant via [MQTT](Modules-MQTT).
