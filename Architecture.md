@@ -117,7 +117,7 @@ Foundation infrastructure used throughout the application.
 
 Responsible for gathering data without any publishing logic.
 
-**desktop.py** - System Information
+**system.py** - System Information
 - Collects CPU, memory, disk, network metrics
 - Reads temperature sensors
 - Queries GPU information
