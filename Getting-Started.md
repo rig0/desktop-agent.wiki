@@ -110,11 +110,16 @@ Includes:
 
 ## Getting Help
 
-**Check the logs**: Desktop Agent logs to the `data/` directory
+If you run into issues during installation or setup, we have comprehensive support resources:
 
-**Review module documentation**: Each module has specific troubleshooting guidance
+**Support Resources:**
+- [**FAQ**](FAQ) - Answers to common questions about installation, configuration, features, and Home Assistant integration
+- [**Troubleshooting**](Troubleshooting) - Detailed solutions for connection issues, module problems, and platform-specific challenges
 
-**Common issues**: Most problems are related to MQTT connectivity or configuration - verify your broker settings first
+**Quick Troubleshooting Tips:**
+- **Check the logs**: Desktop Agent logs to the `data/` directory
+- **MQTT connectivity**: Most problems are related to MQTT connectivity or configuration - verify your broker settings first
+- **Module documentation**: Each module has specific troubleshooting guidance
 
 ## Quick Reference
 
@@ -125,3 +130,5 @@ Includes:
 | Set up autostart | [System Services](System-Services) |
 | Enable optional features | [Modules](Modules) |
 | Technical details | [Architecture](Architecture) |
+| Common questions | [FAQ](FAQ) |
+| Troubleshooting help | [Troubleshooting](Troubleshooting) |

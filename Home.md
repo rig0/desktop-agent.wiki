@@ -76,4 +76,12 @@ Desktop Agent is a lightweight, modular system monitoring tool designed for seam
 
 **Developers**: See [Architecture](Architecture) for technical details and design decisions
 
-**Troubleshooting**: Check logs in `data/` directory and review module-specific documentation
+## Need Help?
+
+**Having issues?** Check out these support resources:
+
+- [**FAQ**](FAQ) - Common questions about installation, configuration, features, and Home Assistant integration
+- [**Troubleshooting**](Troubleshooting) - Step-by-step solutions for connection issues, module problems, and platform-specific challenges
+- [**Table of Contents**](Table-of-Contents) - Complete documentation index
+
+**Quick troubleshooting tip**: Most issues are related to MQTT connectivity. If Desktop Agent is not appearing in Home Assistant, verify your broker settings in `config.ini` and check the logs in the `data/` directory.
