@@ -168,7 +168,7 @@ Optional features that can be enabled independently.
 - Cross-platform command execution
 - Audit logging
 
-**api/rest_api.py** - REST API
+**api.py** - REST API
 - Flask-based HTTP server
 - Bearer token authentication
 - System status endpoint
