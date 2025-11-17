@@ -12,7 +12,10 @@ Desktop Agent requires certain system packages to be installed **before** runnin
 ## Python Requirements
 
 - **Python 3.10 or higher** (3.11+ recommended)
-- **pip package manager** (comes with Python 3.10+)
+- **pip package manager** (included with Python)
+
+> [!NOTE]
+> **Windows users:** Python 3.12 is strongly recommended to ensure all dependencies have pre-built wheels available.
 
 Verify your Python version:
 ```bash
@@ -180,16 +183,18 @@ python install.py
 
 Windows installation requires:
 
-1. **Python 3.10 or higher** from [python.org](https://www.python.org/downloads/)
+1. **Python 3.12.x** (recommended) from [python.org](https://www.python.org/downloads/release/python-3126/)
+   - **Python 3.12 is recommended** for best compatibility with all dependencies
+   - Python 3.11.x also supported
    - During installation, check "Add Python to PATH"
    - Verify with: `python --version` or `py --version`
 
-2. **Microsoft C++ Build Tools** (for compiling packages)
-   - Download from: https://visualstudio.microsoft.com/visual-cpp-build-tools/
-   - During installation, select "Desktop development with C++"
-   - **OR** Install Visual Studio Community with C++ workload
-
-Most Python packages on Windows have prebuilt wheels available on PyPI, so C++ build tools are only needed for packages without wheels. However, having them installed prevents build failures.
+> [!IMPORTANT]
+> **Python 3.13+ and Media Monitoring:** If you use Python 3.13 or newer, the `winsdk` package (required for media monitoring) may not have pre-built wheels available. This will require **Visual Studio Build Tools** (~1.4GB) to compile from source:
+> - Download: https://visualstudio.microsoft.com/visual-cpp-build-tools/
+> - Select "Desktop development with C++" during installation
+>
+> **To avoid this:** Use Python 3.12.x which has pre-built wheels for all dependencies.
 
 ## Installation Process
 
