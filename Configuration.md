@@ -180,8 +180,35 @@ To get IGDB credentials:
 2. Follow [IGDB Authentication Guide](https://api-docs.igdb.com/#authentication)
 3. Fill in your credentials in the config
 
-### First Run
-On first run, the app automatically creates a default `config.ini` from the template file. Edit this file with your MQTT broker details and desired settings before running the app again. 
+### First Run - Interactive Configuration Wizard
+
+**Desktop Agent now includes an interactive configuration wizard that runs automatically on first launch.**
+
+When you run Desktop Agent for the first time (`python main.py`), it will:
+
+1. **Detect missing configuration** and launch the interactive wizard
+2. **Prompt for required settings**:
+   - Device name (defaults to your hostname)
+   - MQTT broker hostname/IP
+   - MQTT port (default: 1883)
+   - MQTT username and password
+3. **Ask about optional modules**:
+   - REST API (with auto-generated secure token)
+   - Remote commands
+   - Media monitoring
+   - Game monitoring (with IGDB credentials prompt)
+   - Automatic updates
+4. **Auto-generate security tokens** if you enable the REST API
+5. **Create `data/config.ini`** with your settings
+6. **Continue running** Desktop Agent immediately
+
+**Manual Configuration (Optional)**:
+You can skip the wizard by pre-creating `data/config.ini` before first run. Use the example below as a template, or copy from `resources/config_example.ini` if available.
+
+**Non-Interactive Environments**:
+For automation or CI/CD, set the `DA_NON_INTERACTIVE` environment variable. Desktop Agent will use environment variables or defaults instead of prompting:
+- `DA_MQTT_BROKER`, `DA_MQTT_PORT`, `DA_MQTT_USER`, `DA_MQTT_PASS`
+- `DA_DEVICE_NAME` 
 
 ---
 

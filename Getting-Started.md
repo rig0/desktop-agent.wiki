@@ -43,16 +43,26 @@ The installation guide covers:
 - Platform-specific instructions
 - Post-installation verification
 
-### Step 3: Configure Desktop Agent
+### Step 3: Run Desktop Agent
 
-After installation, configure Desktop Agent for your environment.
+After installation, run Desktop Agent to launch the interactive configuration wizard.
 
-**Edit `config.ini` before running the app** (if not already configured during installation).
+**→ Launch the app**: `python main.py` (or `python3 main.py` on Linux)
 
-**→ [Configuration Guide](Configuration)**
+On first run, Desktop Agent will:
+- **Launch an interactive configuration wizard** that guides you through setup
+- Prompt for MQTT broker connection details (hostname, port, credentials)
+- Ask which optional modules you want to enable (API, Game Agent, Media Agent, etc.)
+- Auto-generate secure API tokens if you enable the REST API
+- Create `data/config.ini` with your settings
+
+**Manual Configuration (Optional)**: You can pre-create `data/config.ini` before first run if you prefer. See the [Configuration Guide](Configuration) for the complete file format.
+
+**→ [Configuration Reference](Configuration)**
 
 The configuration guide includes:
-- Required MQTT broker settings
+- Complete config.ini file format and all available settings
+- MQTT connection settings
 - Optional module configuration
 - Security settings for API and commands
 - Update channel selection

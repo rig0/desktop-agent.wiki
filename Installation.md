@@ -52,21 +52,20 @@ See [System Requirements](System-Requirements#windows) for detailed information.
    - Verify Python version (3.10+ required)
    - Upgrade pip, setuptools, and wheel
    - Install all Python dependencies
-   - Guide you through configuration
 
-3. **Create configuration**
-
-   If you skipped configuration during installation, create your config:
+3. **Run Desktop Agent**
    ```powershell
    python main.py
    ```
 
-   Desktop Agent will generate a default `data/config.ini` file. Exit the application (Ctrl+C) and edit the config file with your MQTT broker details.
+   On first run, Desktop Agent will automatically launch an **interactive configuration wizard** that will:
+   - Prompt for MQTT broker connection details
+   - Ask which optional modules to enable (API, Game Agent, Media Agent, etc.)
+   - Auto-generate secure API tokens if you enable the REST API
+   - Create `data/config.ini` with your settings
+   - Continue running Desktop Agent immediately
 
-4. **Run Desktop Agent**
-   ```powershell
-   python main.py
-   ```
+   **Optional - Manual Configuration**: If you prefer, you can create `data/config.ini` manually before first run. See the [Configuration Guide](Configuration) for the complete file format.
 
 > [!NOTE]
 > If you enabled Media Agent, it runs standalone on Windows. Navigate to `modules/` and run `python media_agent.py` in a separate terminal.
@@ -82,17 +81,18 @@ If you prefer manual control:
    python -m pip install -r requirements/windows.txt
    ```
 
-2. **Create config directory**:
+2. **Run Desktop Agent**:
+   ```powershell
+   python main.py
+   ```
+
+   On first run, Desktop Agent will launch an interactive configuration wizard to set up your MQTT broker and optional modules. The wizard will create `data/config.ini` automatically.
+
+   **Optional - Manual Configuration**: If you prefer to create the config file manually before first run:
    ```powershell
    mkdir data
    cp resources/config_example.ini data/config.ini
-   ```
-
-3. **Edit config.ini** with your MQTT broker settings
-
-4. **Run Desktop Agent**:
-   ```powershell
-   python main.py
+   # Edit data/config.ini with your MQTT broker settings
    ```
 
 ---
@@ -167,12 +167,20 @@ See [System Requirements](System-Requirements) for complete details and other di
    - Check system dependencies
    - Upgrade pip, setuptools, and wheel
    - Install all Python dependencies
-   - Guide you through configuration
 
 3. **Run Desktop Agent**:
    ```bash
    python3 main.py
    ```
+
+   On first run, Desktop Agent will automatically launch an **interactive configuration wizard** that will:
+   - Prompt for MQTT broker connection details
+   - Ask which optional modules to enable (API, Game Agent, Media Agent, etc.)
+   - Auto-generate secure API tokens if you enable the REST API
+   - Create `data/config.ini` with your settings
+   - Continue running Desktop Agent immediately
+
+   **Optional - Manual Configuration**: If you prefer, you can create `data/config.ini` manually before first run. See the [Configuration Guide](Configuration) for the complete file format.
 
 ### Externally Managed Python Environments
 
@@ -237,16 +245,18 @@ If you prefer manual control:
    pip install -r requirements/linux.txt
    ```
 
-3. **Create config**:
+3. **Run Desktop Agent**:
+   ```bash
+   python3 main.py
+   ```
+
+   On first run, Desktop Agent will launch an interactive configuration wizard to set up your MQTT broker and optional modules. The wizard will create `data/config.ini` automatically.
+
+   **Optional - Manual Configuration**: If you prefer to create the config file manually before first run:
    ```bash
    mkdir ./data
    cp ./resources/config_example.ini ./data/config.ini
-   nano ./data/config.ini
-   ```
-
-4. **Run Desktop Agent**:
-   ```bash
-   python3 main.py
+   nano ./data/config.ini  # Edit with your MQTT broker settings
    ```
 
 ---
