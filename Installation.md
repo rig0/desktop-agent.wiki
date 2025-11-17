@@ -1,128 +1,319 @@
-# Installer
-The recommended install method. This script installs system dependencies, python and pip requirements.
+# Installation
 
-## Windows
-**Tested on Windows 10/11**
+This guide covers installing Desktop Agent on Windows and Linux systems.
 
-1. **Download:** Get the latest [release](https://github.com/rig0/hass-desktop-agent/releases) and extract to your desired location.
+> [!IMPORTANT]
+> Before proceeding, ensure you have installed the required system packages. See [System Requirements](System-Requirements) for platform-specific dependencies.
 
-2. **Run installer:** Navigate to `DesktopAgent/helpers/` and right-click `windows_installer.ps1` -> Run with PowerShell
+## Quick Installation
 
-3. **Open terminal:** When installer finishes, navigate to `DesktopAgent` root and open a terminal.
+The simplest way to install Desktop Agent:
 
-4. **Run app:** `python main.py`
+1. **Install system requirements** (see [System Requirements](System-Requirements))
+2. **Clone or download** Desktop Agent
+3. **Run the installer**: `python install.py`
+4. **Run the application**: `python main.py`
+
+## Windows Installation
+
+### Prerequisites
+
+1. **Python 3.10 or higher** from [python.org](https://www.python.org/downloads/)
+   - During installation, check "Add Python to PATH"
+   - Verify with: `python --version` or `py --version`
+
+2. **Microsoft C++ Build Tools** (recommended)
+   - Download from: https://visualstudio.microsoft.com/visual-cpp-build-tools/
+   - Select "Desktop development with C++" during installation
+   - Prevents build failures for packages without prebuilt wheels
+
+See [System Requirements](System-Requirements#windows) for detailed information.
+
+### Installation Steps
+
+1. **Download Desktop Agent**
+
+   Download the latest [release](https://github.com/rig0/hass-desktop-agent/releases) and extract to your desired location.
+
+   **Or clone with git**:
+   ```powershell
+   git clone https://github.com/rig0/hass-desktop-agent.git
+   cd hass-desktop-agent
+   ```
+
+2. **Run the installer**
+
+   Open PowerShell in the Desktop Agent directory:
+   ```powershell
+   python install.py
+   ```
+
+   The installer will:
+   - Verify Python version (3.10+ required)
+   - Upgrade pip, setuptools, and wheel
+   - Install all Python dependencies
+   - Guide you through configuration
+
+3. **Create configuration**
+
+   If you skipped configuration during installation, create your config:
+   ```powershell
+   python main.py
+   ```
+
+   Desktop Agent will generate a default `data/config.ini` file. Exit the application (Ctrl+C) and edit the config file with your MQTT broker details.
+
+4. **Run Desktop Agent**
+   ```powershell
+   python main.py
+   ```
+
+> [!NOTE]
+> If you enabled Media Agent, it runs standalone on Windows. Navigate to `modules/` and run `python media_agent.py` in a separate terminal.
+
+### Manual Installation (Windows)
+
+If you prefer manual control:
+
+1. **Install Python dependencies**:
+   ```powershell
+   python -m ensurepip --upgrade
+   python -m pip install --upgrade pip setuptools wheel
+   python -m pip install -r requirements/windows.txt
+   ```
+
+2. **Create config directory**:
+   ```powershell
+   mkdir data
+   cp resources/config_example.ini data/config.ini
+   ```
+
+3. **Edit config.ini** with your MQTT broker settings
+
+4. **Run Desktop Agent**:
+   ```powershell
+   python main.py
+   ```
 
 ---
 
-## Linux
-**Tested on Fedora Desktop KDE, Fedora Workstation, Fedora Kinoite, Fedora Silverblue, Fedora Bazzite, Debian, Ubuntu & Mint.**
+## Linux Installation
 
-Supports native, venv, toolbox and rpm-ostree installs.
+### Prerequisites
 
-> *Optional:* If your distro isn't listed, there's a chance the installer will still run if it's Debian or Fedora based. Otherwise continue with [manual install](#linux-1).
+Install system dependencies FIRST to prevent build failures.
 
-1. **Prepare system**
-- A. Debian:
+**Debian/Ubuntu/Mint**:
 ```bash
-sudo apt update && sudo apt upgrade -y && sudo apt install git
+sudo apt update && sudo apt install -y \
+    python3 \
+    python3-pip \
+    python3-venv \
+    python3-dev \
+    build-essential \
+    pkg-config \
+    libglib2.0-dev \
+    libgirepository1.0-dev \
+    libcairo2-dev \
+    gobject-introspection \
+    python3-gi \
+    python3-gi-cairo \
+    gir1.2-gtk-3.0 \
+    libffi-dev \
+    libssl-dev \
+    zlib1g-dev
 ```
 
-- B. Fedora (non-immutable):
+**Fedora/RHEL/CentOS**:
 ```bash
-sudo dnf update && sudo dnf upgrade -y && sudo dnf install git
+sudo dnf install -y \
+    python3 \
+    python3-pip \
+    python3-virtualenv \
+    python3-devel \
+    gcc \
+    gcc-c++ \
+    make \
+    pkg-config \
+    glib2-devel \
+    gobject-introspection-devel \
+    cairo-devel \
+    python3-gobject \
+    python3-gobject-base \
+    cairo-gobject \
+    gtk3 \
+    libffi-devel \
+    openssl-devel \
+    zlib-devel
 ```
 
-2. **Download:** 
+See [System Requirements](System-Requirements) for complete details and other distributions.
+
+### Installation Steps
+
+1. **Clone Desktop Agent**:
+   ```bash
+   git clone https://github.com/rig0/hass-desktop-agent.git ~/DesktopAgent
+   cd ~/DesktopAgent
+   ```
+
+2. **Run the installer**:
+   ```bash
+   python3 install.py
+   ```
+
+   The installer will:
+   - Verify Python version (3.10+ required)
+   - Check system dependencies
+   - Upgrade pip, setuptools, and wheel
+   - Install all Python dependencies
+   - Guide you through configuration
+
+3. **Run Desktop Agent**:
+   ```bash
+   python3 main.py
+   ```
+
+### Externally Managed Python Environments
+
+Debian 12 and Ubuntu 23.04+ use "externally managed" Python environments. If you encounter this error during installation, use a virtual environment:
+
 ```bash
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+python install.py
+```
+
+The `--system-site-packages` flag allows access to system-installed packages like `python3-gi` (required for media monitoring).
+
+See [System Requirements](System-Requirements#externally-managed-python-environments) for more details.
+
+### Immutable Linux Distributions
+
+For immutable distributions (Fedora Silverblue, Kinoite, Bazzite), you have two options:
+
+**Option 1: Layer packages with rpm-ostree** (recommended):
+```bash
+sudo rpm-ostree install python3 python3-pip python3-devel gcc gcc-c++ make pkg-config \
+    zlib-devel glib2-devel gobject-introspection-devel cairo-devel \
+    python3-gobject python3-gobject-base cairo-gobject gtk3 libffi-devel \
+    openssl-devel
+sudo systemctl reboot
+# After reboot:
 git clone https://github.com/rig0/hass-desktop-agent.git ~/DesktopAgent
-```
-
-3. **Move to installer directory:** 
-```bash
-cd ~/DesktopAgent/helpers
-```
-
-4. **Run installer:** 
-```bash
-chmod +x ./linux_installer.sh && ./linux_installer.sh
-```
-Follow installer instructions on running app.
-
-
-> See [System Services](System-Services) for information on creating a system service
-
----
-
-# Manual
-If you prefer to manually install follow the instructions below.
-
-
-## Windows
-
-1. **Download** and **Install** [Python 3.10+](https://www.python.org/downloads/windows) (Make sure binary is added to PATH.)
-
-2. **Download** the latest [release](https://github.com/rig0/hass-desktop-agent/releases) and **extract** to your desired location.
-
-3. **Install python dependencies:** Open powershell then 
-```powershell
-# Navigate to app root folder
-cd DesktopAgent/
-
-# Install python dependencies
-python -m ensurepip --upgrade
-python -m pip install --upgrade pip setuptools wheel
-python -m pip install -r requirements-windows.txt
-```
-
-4. **Create config:** While in Powershell, run the app once so it generates a config
-```powershell
-python main.py
-```
-
-5. **Config app:** Open generated config file `DesktopAgent/data/config.ini`, fill required details and select optional modules.
-
-6. **Run app:**
-```powershell
-python main.py
-```
-
-> If you enabled media agent, it runs standalone on windows. Navigate to `/modules/` then run `python media_agent.py`
-
----
-
-## Linux
-
-1. **Prepare system**
-- A. Debian:
-```bash
-sudo apt update && sudo apt upgrade -y && sudo apt install git python3 python3-pip python3-venv python3-dev libglib2.0-dev libgirepository1.0-dev libcairo2-dev gobject-introspection python3-gi python3-gi-cairo gir1.2-gtk-3.0 build-essential pkg-config libffi-dev libssl-dev zlib1g-dev libxml2-dev libxslt1-dev libpq-dev curl
-```
-
-- B. Fedora (non-immutable):
-```bash
-sudo dnf update && sudo dnf upgrade -y && sudo dnf install git python3 python3-pip python3-virtualenv python3-devel glib2-devel gobject-introspection-devel cairo-devel python3-gobject python3-gobject-base cairo-gobject gtk3 gcc gcc-c++ make pkg-config libffi-devel openssl-devel zlib-devel libxml2-devel libxslt-devel libpq-devel curl
-```
-
-2. **Clone latest release:** 
-```bash
-git clone https://github.com/rig0/hass-desktop-agent.git ~/DesktopAgent
-```
-
-3. **Move to app directory:** 
-```bash
 cd ~/DesktopAgent
+python install.py
 ```
 
-4. **Configure app:**
+**Option 2: Use Toolbox**:
 ```bash
-mkdir ./data && cp ./resources/config_example.ini ./data/config.ini && nano ./data/config.ini
+toolbox create desktop-agent
+toolbox enter desktop-agent
+# Install dependencies inside toolbox
+sudo dnf install -y python3 python3-pip python3-devel [... other packages]
+git clone https://github.com/rig0/hass-desktop-agent.git ~/DesktopAgent
+cd ~/DesktopAgent
+python install.py
 ```
 
-5. **Run app:**
-```bash
-python3 main.py
-```
+> [!NOTE]
+> Running in Toolbox may limit access to some system sensors.
+
+See [System Requirements](System-Requirements#immutable-linux-distributions-fedora-silverblue-kinoite-bazzite) for complete package lists.
+
+### Manual Installation (Linux)
+
+If you prefer manual control:
+
+1. **Create virtual environment** (recommended):
+   ```bash
+   python3 -m venv --system-site-packages .venv
+   source .venv/bin/activate
+   ```
+
+2. **Install Python dependencies**:
+   ```bash
+   pip install --upgrade pip setuptools wheel
+   pip install -r requirements/linux.txt
+   ```
+
+3. **Create config**:
+   ```bash
+   mkdir ./data
+   cp ./resources/config_example.ini ./data/config.ini
+   nano ./data/config.ini
+   ```
+
+4. **Run Desktop Agent**:
+   ```bash
+   python3 main.py
+   ```
 
 ---
 
-> See [System Services](System-Services) for information on creating a system service
+## Post-Installation
+
+### Verify Installation
+
+After installation, Desktop Agent should:
+
+1. Connect to your MQTT broker
+2. Automatically register with Home Assistant via MQTT Discovery
+3. Appear under **Settings → Devices & Services → MQTT → Devices**
+4. Begin publishing system metrics
+
+Check the logs in `data/` directory if you encounter issues.
+
+### Next Steps
+
+1. **Configure optional modules**: See [Configuration](Configuration) to enable Media Agent, Game Agent, Commands, API, or Updates modules.
+
+2. **Set up autostart**: Configure Desktop Agent to start automatically on boot. See [System Services](System-Services).
+
+3. **Explore features**: Learn about available modules in [Modules Overview](Modules).
+
+## Troubleshooting
+
+### Common Installation Issues
+
+**"Python.h: No such file or directory"**
+- Install Python development headers: See [System Requirements](System-Requirements#common-installation-issues)
+
+**"pkg-config: command not found"**
+- Install pkg-config: See [System Requirements](System-Requirements#pkg-config-command-not-found)
+
+**"cairo.h: No such file or directory"**
+- Install Cairo development files: See [System Requirements](System-Requirements#cairoh-no-such-file-or-directory)
+
+**PyGObject build failures**
+- Install GObject development packages: See [System Requirements](System-Requirements#pygobject-build-failures)
+
+**Permission denied errors**
+- Don't use `sudo` with pip! Use a virtual environment instead: See [System Requirements](System-Requirements#permission-errors)
+
+**"externally-managed-environment" error**
+- Use a virtual environment: See [System Requirements](System-Requirements#externally-managed-environment-error)
+
+### Getting Help
+
+If you encounter issues:
+
+1. **Check the logs**: Look in `data/` directory for error messages
+2. **Review System Requirements**: Ensure all dependencies are installed
+3. **Consult Troubleshooting**: See [Troubleshooting](Troubleshooting) for detailed solutions
+4. **Check FAQ**: See [FAQ](FAQ) for common questions
+5. **Report issues**: https://github.com/rig0/desktop-agent/issues
+
+## Platform Support
+
+- **Linux**: Debian, Ubuntu, Linux Mint, Fedora, RHEL, CentOS, Silverblue, Kinoite, Bazzite
+- **Windows**: Windows 10 or higher
+- **macOS**: Not currently supported
+
+## Related Documentation
+
+- [System Requirements](System-Requirements) - System packages and dependencies
+- [Configuration](Configuration) - Configure Desktop Agent settings
+- [Getting Started](Getting-Started) - Complete setup guide
+- [System Services](System-Services) - Set up autostart on boot
+- [Troubleshooting](Troubleshooting) - Troubleshooting guide

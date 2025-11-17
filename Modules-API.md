@@ -1,7 +1,7 @@
 # API
 
 ## Overview
-The REST API module provides HTTP access to Desktop Agent's system information and command execution capabilities. It offers an alternative to MQTT for external integrations and supports secure authentication.
+The REST API module provides HTTP access to Desktop Agent's system information and command execution capabilities. It offers an alternative to MQTT for external integrations and requires secure authentication for all endpoints.
 
 ## Features
 - **System status endpoint**: Query real-time system metrics via GET requests
@@ -17,9 +17,9 @@ The REST API module provides HTTP access to Desktop Agent's system information a
 ### Authentication
 
 > [!IMPORTANT]
-> Using authentication is HIGHLY RECOMMENDED. Without it, anyone with network access can access your API.
+> Authentication is MANDATORY. All API requests require a valid Bearer token.
 
-The API supports Bearer token authentication for secure access.
+The API enforces Bearer token authentication for all endpoints. Without a valid token, requests will receive a `401 Unauthorized` response.
 
 **Generate a secure token**:
 ```bash
@@ -47,15 +47,11 @@ curl http://localhost:5555/status?auth_token=your_token_here
 
 ### Security Features
 
-1. **Constant-time token comparison**: Prevents timing attacks
-2. **Failed attempt logging**: All unauthorized attempts logged with IP
-3. **Security headers**: Protection against XSS, clickjacking, MIME sniffing
-4. **Backward compatibility**: Works without auth but logs warnings
-
-**Without authentication configured**:
-- API still functions (backward compatibility)
-- Warning logged for each request
-- NOT recommended for production use
+1. **Mandatory authentication**: All requests require valid Bearer token
+2. **Constant-time token comparison**: Prevents timing attacks
+3. **Failed attempt logging**: All unauthorized attempts logged with IP
+4. **Security headers**: Protection against XSS, clickjacking, MIME sniffing
+5. **Comprehensive audit trail**: All API access logged with timestamps and IP addresses
 
 ## Configuration
 
@@ -72,7 +68,7 @@ auth_token = your_secure_token_here
 ### Configuration Options
 
 - **port**: Port number for API server (default: 5555)
-- **auth_token**: Bearer token for authentication (leave empty to disable, not recommended)
+- **auth_token**: Bearer token for authentication (REQUIRED - API will not start without it)
 
 
 ## API Endpoints
@@ -80,12 +76,10 @@ auth_token = your_secure_token_here
 ### GET /status
 Returns current system information including CPU, memory, disk, network, GPU, and temperature sensors.
 
-**Without authentication**:
-```bash
-curl http://localhost:5555/status
-```
+> [!NOTE]
+> All requests require authentication. Use either the Authorization header (recommended) or query parameter.
 
-**With authentication (header)**:
+**With authentication (header - recommended)**:
 ```bash
 curl -H "Authorization: Bearer your_token_here" http://localhost:5555/status
 ```
@@ -138,14 +132,10 @@ curl "http://localhost:5555/status?auth_token=your_token_here"
 ### POST /run
 Executes a predefined command from commands.ini. Requires commands module to be enabled.
 
-**Without authentication**:
-```bash
-curl -X POST http://localhost:5555/run \
-     -H "Content-Type: application/json" \
-     -d '{"command": "command_name"}'
-```
+> [!NOTE]
+> All requests require authentication. Use either the Authorization header (recommended) or query parameter.
 
-**With authentication (header)**:
+**With authentication (header - recommended)**:
 ```bash
 curl -X POST http://localhost:5555/run \
      -H "Authorization: Bearer your_token_here" \
@@ -316,12 +306,12 @@ async function runCommand(command) {
 
 ## Security Best Practices
 
-1. **Always use authentication in production**
-2. **Generate strong, random tokens** (use provided command)
-3. **Use HTTPS/reverse proxy** for internet exposure
-4. **Restrict API access** via firewall (allow only trusted IPs)
-5. **Monitor access logs** for suspicious activity
-6. **Rotate tokens periodically**
-7. **Never commit tokens** to version control
+1. **Generate strong, random tokens** using the provided command
+2. **Use HTTPS/reverse proxy** for internet exposure
+3. **Restrict API access** via firewall (allow only trusted IPs)
+4. **Monitor access logs** for suspicious activity (all unauthorized attempts are logged)
+5. **Rotate tokens periodically** for enhanced security
+6. **Never commit tokens** to version control
+7. **Store tokens securely** in config.ini with appropriate file permissions (chmod 600)
 
 > For command configuration and security, see [Commands Module](Modules-Commands)

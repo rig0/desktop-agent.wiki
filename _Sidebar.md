@@ -3,6 +3,7 @@
 ### Getting Started
 - [**Home**](Home)
 - [**Getting Started**](Getting-Started)
+- [**System Requirements**](System-Requirements)
 - [**Installation**](Installation)
 - [**Configuration**](Configuration)
 - [**System Services**](System-Services)

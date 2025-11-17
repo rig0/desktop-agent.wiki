@@ -7,6 +7,7 @@ Complete index of all Desktop Agent documentation, organized by topic.
 ### Essential Reading
 - [**Home**](Home) - Project overview, features, screenshots, and quick links
 - [**Getting Started**](Getting-Started) - Step-by-step guide to get Desktop Agent running
+- [**System Requirements**](System-Requirements) - System packages and dependencies required before installation
 - [**Installation**](Installation) - Detailed installation instructions for Windows and Linux
 - [**Configuration**](Configuration) - Complete configuration reference for all modules
 
@@ -176,9 +177,10 @@ Covered throughout the documentation:
 **New Users:**
 1. [Home](Home) - Understand what Desktop Agent does
 2. [Getting Started](Getting-Started) - Quick start checklist
-3. [Installation](Installation) - Install the application
-4. [Configuration](Configuration) - Configure for your environment
-5. [System Services](System-Services) - Set up autostart
+3. [System Requirements](System-Requirements) - Install system dependencies
+4. [Installation](Installation) - Install the application
+5. [Configuration](Configuration) - Configure for your environment
+6. [System Services](System-Services) - Set up autostart
 
 **Existing Users:**
 - [Modules](Modules) - Explore additional features
@@ -193,6 +195,7 @@ Covered throughout the documentation:
 ### By Topic
 
 **Installation & Setup:**
+- [System Requirements](System-Requirements)
 - [Installation](Installation)
 - [Configuration](Configuration)
 - [System Services](System-Services)
@@ -214,6 +217,7 @@ Covered throughout the documentation:
 
 | What do you want to do? | Where to look |
 |-------------------------|---------------|
+| Check system requirements | [System Requirements](System-Requirements) |
 | Install Desktop Agent | [Installation](Installation) |
 | Configure MQTT broker | [Configuration](Configuration#mqtt) |
 | Enable automatic updates | [Updates Module](Modules-Updates) |
@@ -234,6 +238,7 @@ Covered throughout the documentation:
 ### Main Documentation
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [System Requirements](System-Requirements)
 - [Installation](Installation)
 - [Configuration](Configuration)
 - [System Services](System-Services)

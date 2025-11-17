@@ -143,10 +143,10 @@ Enable or disable optional features. All modules are disabled by default.
 Configuration for the REST API server (only used if `api` module is enabled).
 
 - **port**: Port number for the API server (default: 5555)
-- **auth_token**: Bearer token for API authentication
+- **auth_token**: Bearer token for API authentication (REQUIRED - API will not start without it)
 
-> [!WARNING]
-> Using the API without authentication is NOT recommended. Anyone with network access to your machine can access the API endpoints.
+> [!IMPORTANT]
+> API authentication is MANDATORY. The API module requires a configured auth_token to start. All API requests must include a valid Bearer token.
 
 Generate a secure token using:
 ```bash

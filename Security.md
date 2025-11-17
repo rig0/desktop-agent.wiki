@@ -63,8 +63,8 @@ The REST API module supports Bearer token authentication:
 python -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
 
-> [!WARNING]
-> Running the API without authentication allows unrestricted access to anyone with network connectivity. Always configure authentication in production.
+> [!IMPORTANT]
+> API authentication is MANDATORY. The API module will not start without a configured auth_token. All API requests require a valid Bearer token.
 
 See [API Module](Modules-API) for implementation details.
 

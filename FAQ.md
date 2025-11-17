@@ -96,9 +96,9 @@ See [Updates Module](Modules-Updates) for details.
 
 ### Do I need to configure an API token?
 
-API authentication is optional but **strongly recommended** if you enable the API module. Without authentication, anyone with network access can access your API.
+Yes, API authentication is **MANDATORY**. The API module will not start without a configured `auth_token` in config.ini. All API requests require a valid Bearer token for authentication.
 
-Generate a token:
+Generate a secure token:
 ```bash
 python -c "import secrets; print(secrets.token_urlsafe(32))"
 ```

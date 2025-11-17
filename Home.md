@@ -55,6 +55,7 @@ Desktop Agent is a lightweight, modular system monitoring tool designed for seam
 
 ### Getting Started
 - [Getting Started](Getting-Started) - Quick start checklist and overview
+- [System Requirements](System-Requirements) - System packages and dependencies
 - [Installation](Installation) - Installation instructions for Windows and Linux
 - [Configuration](Configuration) - Complete configuration reference
 - [System Services](System-Services) - Set up autostart on boot
@@ -72,7 +73,7 @@ Desktop Agent is a lightweight, modular system monitoring tool designed for seam
 
 ## Quick Links
 
-**New Users**: Start with [Getting Started](Getting-Started) → [Installation](Installation) → [Configuration](Configuration)
+**New Users**: Start with [Getting Started](Getting-Started) → [System Requirements](System-Requirements) → [Installation](Installation) → [Configuration](Configuration)
 
 **Developers**: See [Architecture](Architecture) for technical details and design decisions
 

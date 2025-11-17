@@ -15,43 +15,39 @@ Before installing Desktop Agent, ensure you have the following:
 
 ## Installation Process
 
-### Step 1: Choose Installation Method
+### Step 1: Install System Requirements
 
-Desktop Agent offers two installation paths:
+Before installing Desktop Agent, you need to install system-level dependencies.
 
-**Installer Script (Recommended)**
-- Automated setup process
-- Handles dependencies automatically
-- Supports multiple Linux environments (venv, toolbox, rpm-ostree, native)
-- Includes guided configuration
+**→ [System Requirements](System-Requirements)**
 
-**Manual Installation**
-- Full control over the process
-- Required if your system isn't supported by the installer
-- More detailed steps
+The system requirements page covers:
+- Python version requirements
+- Platform-specific system packages
+- Build tools and development headers
+- Optional GPU monitoring tools
+- Virtual environment setup
 
-> [!NOTE]
-> The installer script is especially recommended for Linux installations, as it automatically detects and handles different system configurations.
+> [!IMPORTANT]
+> Installing system requirements FIRST prevents common installation errors and build failures.
 
 ### Step 2: Install Desktop Agent
 
-Follow the appropriate installation guide:
+Follow the installation guide to install Desktop Agent:
 
 **→ [Installation Guide](Installation)**
 
 The installation guide covers:
-- Windows installation (installer and manual)
-- Linux installation (installer and manual)
-- System requirements and dependencies
+- Running the install.py installer
+- Manual installation steps
 - Platform-specific instructions
+- Post-installation verification
 
 ### Step 3: Configure Desktop Agent
 
 After installation, configure Desktop Agent for your environment.
 
-**If you used the installer**: Configuration was likely completed during setup. You can skip to Step 4.
-
-**If you opted out or used manual installation**: Edit `config.ini` before running the app.
+**Edit `config.ini` before running the app** (if not already configured during installation).
 
 **→ [Configuration Guide](Configuration)**
 
@@ -125,6 +121,7 @@ If you run into issues during installation or setup, we have comprehensive suppo
 
 | Task | Documentation |
 |------|---------------|
+| Check system requirements | [System Requirements](System-Requirements) |
 | Install Desktop Agent | [Installation](Installation) |
 | Configure settings | [Configuration](Configuration) |
 | Set up autostart | [System Services](System-Services) |
