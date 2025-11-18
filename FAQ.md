@@ -241,6 +241,18 @@ However, security depends on your command configuration. Only add trusted comman
 
 ## Development
 
+### How can I contribute?
+
+Contributions are welcome! Areas for contribution:
+- Bug fixes and improvements
+- Documentation enhancements
+- New features or modules
+- Platform support improvements
+- Testing and bug reports
+
+> [!INFO]
+> To Do: Contributions guidelines.
+
 ### Can I add custom collectors or monitors?
 
 Yes! Desktop Agent's modular architecture supports extensions. See [Architecture](Architecture) for details on:
