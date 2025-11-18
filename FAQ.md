@@ -250,7 +250,7 @@ Contributions are welcome! Areas for contribution:
 - Platform support improvements
 - Testing and bug reports
 
-> [!INFO]
+> [!NOTE]
 > To Do: Contributions guidelines.
 
 ### Can I add custom collectors or monitors?
