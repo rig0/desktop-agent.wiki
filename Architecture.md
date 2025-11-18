@@ -149,7 +149,7 @@ Publishes collected data to MQTT at regular intervals.
 - Monitors for game state changes
 - Publishes game information when detected
 - Handles game artwork and covers
-- Tracks game session timing
+- Provides playtime from Lutris
 
 **media.py** - Media Monitoring
 - Tracks media playback state

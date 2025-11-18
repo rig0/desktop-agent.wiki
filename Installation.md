@@ -1,9 +1,9 @@
 # Installation
 
-This guide covers installing Desktop Agent on Windows and Linux systems.
+This guide provides step-by-step instructions for installing Desktop Agent on Windows and Linux systems.
 
 > [!IMPORTANT]
-> Before proceeding, ensure you have installed the required system packages. See [System Requirements](System-Requirements) for platform-specific dependencies.
+> **First-time users**: Before proceeding, review [System Requirements](System-Requirements) to understand what system packages are needed and why. Then return here for installation instructions.
 
 ## Quick Installation
 
@@ -18,27 +18,29 @@ The simplest way to install Desktop Agent:
 
 ### Prerequisites
 
-1. **Python 3.10 or higher** from [python.org](https://www.python.org/downloads/)
+1. **Python 3.12.x** (strongly recommended) from [python.org](https://www.python.org/downloads/release/python-3126/)
+   - **Python 3.12 is strongly recommended** to ensure all dependencies have pre-built wheels available
+   - Python 3.10+ is supported, but Python 3.13+ requires additional build tools (see below)
    - During installation, check "Add Python to PATH"
    - Verify with: `python --version` or `py --version`
 
-2. **Microsoft C++ Build Tools** (recommended)
-   - Download from: https://visualstudio.microsoft.com/visual-cpp-build-tools/
-   - Select "Desktop development with C++" during installation
-   - Prevents build failures for packages without prebuilt wheels
+> [!IMPORTANT]
+> **Python 3.13+ and Media Monitoring:** If you use Python 3.13 or newer, the `winsdk` package (required for media monitoring) may not have pre-built wheels available. This will require **Visual Studio Build Tools** (~1.4GB) to compile from source.
+>
+> **To avoid this:** Use Python 3.12.x which has pre-built wheels for all dependencies.
 
-See [System Requirements](System-Requirements#windows) for detailed information.
+See [System Requirements](System-Requirements#windows) for detailed information about package requirements and dependencies.
 
 ### Installation Steps
 
 1. **Download Desktop Agent**
 
-   Download the latest [release](https://github.com/rig0/hass-desktop-agent/releases) and extract to your desired location.
+   Download the latest [release](https://github.com/rig0/desktop-agent/releases) and extract to your desired location.
 
    **Or clone with git**:
    ```powershell
-   git clone https://github.com/rig0/hass-desktop-agent.git
-   cd hass-desktop-agent
+   git clone https://github.com/rig0/desktop-agent.git
+   cd desktop-agent
    ```
 
 2. **Run the installer**
@@ -101,7 +103,9 @@ If you prefer manual control:
 
 ### Prerequisites
 
-Install system dependencies FIRST to prevent build failures.
+Install system dependencies FIRST to prevent build failures. The commands below install all required packages.
+
+For detailed explanations of what each package does and why it's needed, see [System Requirements](System-Requirements#linux-package-requirements).
 
 **Debian/Ubuntu/Mint**:
 ```bash
@@ -147,13 +151,13 @@ sudo dnf install -y \
     zlib-devel
 ```
 
-See [System Requirements](System-Requirements) for complete details and other distributions.
+See [System Requirements](System-Requirements#linux---debianubuntulinux-mint) for package explanations and requirements for other distributions.
 
 ### Installation Steps
 
 1. **Clone Desktop Agent**:
    ```bash
-   git clone https://github.com/rig0/hass-desktop-agent.git ~/DesktopAgent
+   git clone https://github.com/rig0/desktop-agent.git ~/DesktopAgent
    cd ~/DesktopAgent
    ```
 
@@ -208,7 +212,7 @@ sudo rpm-ostree install python3 python3-pip python3-devel gcc gcc-c++ make pkg-c
     openssl-devel
 sudo systemctl reboot
 # After reboot:
-git clone https://github.com/rig0/hass-desktop-agent.git ~/DesktopAgent
+git clone https://github.com/rig0/desktop-agent.git ~/DesktopAgent
 cd ~/DesktopAgent
 python install.py
 ```
@@ -219,7 +223,7 @@ toolbox create desktop-agent
 toolbox enter desktop-agent
 # Install dependencies inside toolbox
 sudo dnf install -y python3 python3-pip python3-devel [... other packages]
-git clone https://github.com/rig0/hass-desktop-agent.git ~/DesktopAgent
+git clone https://github.com/rig0/desktop-agent.git ~/DesktopAgent
 cd ~/DesktopAgent
 python install.py
 ```
@@ -227,7 +231,7 @@ python install.py
 > [!NOTE]
 > Running in Toolbox may limit access to some system sensors.
 
-See [System Requirements](System-Requirements#immutable-linux-distributions-fedora-silverblue-kinoite-bazzite) for complete package lists.
+See [System Requirements](System-Requirements#linux---immutable-distributions-silverblue-kinoite-bazzite) for complete package lists and detailed explanations.
 
 ### Manual Installation (Linux)
 

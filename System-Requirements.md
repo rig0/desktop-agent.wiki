@@ -1,6 +1,6 @@
 # System Requirements
 
-This document outlines the system-level dependencies required before running `install.py`.
+This document explains **what** system-level dependencies are required and **why** they are needed. For step-by-step installation instructions, see the [Installation Guide](Installation).
 
 ## Overview
 
@@ -9,22 +9,60 @@ Desktop Agent requires certain system packages to be installed **before** runnin
 - GObject libraries for media monitoring on Linux
 - Build tools (compilers, make, etc.)
 
+The specific packages you need depend on your operating system. This guide explains the requirements for each platform.
+
 ## Python Requirements
 
-- **Python 3.10 or higher** (3.11+ recommended)
+- **Windows**: Python 3.12.x strongly recommended (3.10+ supported, but 3.13+ requires build tools)
+- **Linux**: Python 3.10 or higher (3.11+ recommended)
 - **pip package manager** (included with Python)
 
-> [!NOTE]
-> **Windows users:** Python 3.12 is strongly recommended to ensure all dependencies have pre-built wheels available.
+See platform-specific sections below for detailed Python version requirements and recommendations.
 
 Verify your Python version:
 ```bash
+# Windows
+python --version
+
+# Linux
 python3 --version
 ```
 
 ## Platform-Specific Requirements
 
-### Package Explanation
+### Windows
+
+Windows installation requires:
+
+1. **Python 3.12.x** (recommended) from [python.org](https://www.python.org/downloads/release/python-3126/)
+   - **Python 3.12 is strongly recommended** for best compatibility with all dependencies
+   - Python 3.10+ is supported, but Python 3.13+ requires additional build tools (see below)
+   - During installation, check "Add Python to PATH"
+   - Verify with: `python --version` or `py --version`
+
+> [!IMPORTANT]
+> **Python 3.13+ and Media Monitoring:** If you use Python 3.13 or newer, the `winsdk` package (required for media monitoring) may not have pre-built wheels available. This will require **Visual Studio Build Tools** (~1.4GB) to compile from source:
+> - Download: https://visualstudio.microsoft.com/visual-cpp-build-tools/
+> - Select "Desktop development with C++" during installation
+>
+> **To avoid this:** Use Python 3.12.x which has pre-built wheels for all dependencies.
+
+
+#### Why These Are Needed
+
+**Python 3.12 Recommendation**: Python 3.12.x has the widest availability of pre-built wheels for all Desktop Agent dependencies, including the `winsdk` package needed for media monitoring. This means faster installation and no need for build tools.
+
+**Visual Studio Build Tools**: Required only if:
+- You use Python 3.13+ (where some packages don't have pre-built wheels yet)
+- You encounter build failures with packages that don't provide pre-compiled binaries for your Python version
+
+See [Installation Guide](Installation#windows-installation) for step-by-step installation instructions.
+
+---
+
+### Linux Package Requirements
+
+#### Package Explanation
 
 | Package | Purpose |
 |---------|---------|
@@ -56,7 +94,7 @@ Desktop Agent uses PyGObject to monitor media playback on Linux via DBus/MPRIS. 
 Required for compiling Python packages with C extensions (PyGObject, numpy, scipy, etc.). Without these, pip will fail when building packages from source.
 
 
-### Linux (Debian/Ubuntu/Linux Mint)
+### Linux - Debian/Ubuntu/Linux Mint
 
 #### Quick Install Command
 
@@ -113,7 +151,7 @@ The `--system-site-packages` flag allows access to system-installed packages lik
 
 Not recommended for production use.
 
-### Linux (Fedora/RHEL/CentOS)
+### Linux - Fedora/RHEL/CentOS
 
 #### Quick Install Command
 
@@ -153,7 +191,7 @@ sudo dnf install -y radeontop
 sudo dnf install -y intel-gpu-tools
 ```
 
-### Immutable Linux Distributions (Fedora Silverblue, Kinoite, Bazzite)
+### Linux - Immutable Distributions (Silverblue, Kinoite, Bazzite)
 
 For immutable distributions using `rpm-ostree`:
 
@@ -179,40 +217,14 @@ python install.py
 > [!NOTE]
 > Running in Toolbox may require workarounds for some system sensors.
 
-### Windows
+---
 
-Windows installation requires:
+## Next Steps
 
-1. **Python 3.12.x** (recommended) from [python.org](https://www.python.org/downloads/release/python-3126/)
-   - **Python 3.12 is recommended** for best compatibility with all dependencies
-   - Python 3.11.x also supported
-   - During installation, check "Add Python to PATH"
-   - Verify with: `python --version` or `py --version`
+Once you have installed the required system packages for your platform:
 
-> [!IMPORTANT]
-> **Python 3.13+ and Media Monitoring:** If you use Python 3.13 or newer, the `winsdk` package (required for media monitoring) may not have pre-built wheels available. This will require **Visual Studio Build Tools** (~1.4GB) to compile from source:
-> - Download: https://visualstudio.microsoft.com/visual-cpp-build-tools/
-> - Select "Desktop development with C++" during installation
->
-> **To avoid this:** Use Python 3.12.x which has pre-built wheels for all dependencies.
-
-## Installation Process
-
-After installing system requirements:
-
-1. Clone or download Desktop Agent
-2. Navigate to the project directory
-3. Run the installer:
-   ```bash
-   python install.py
-   ```
-
-The installer will:
-- Verify Python version
-- Check pip availability
-- Upgrade pip, setuptools, and wheel (in order)
-- Install all Python dependencies from requirements files
-- Guide you through next steps
+1. Proceed to the [Installation Guide](Installation) for step-by-step instructions on installing Desktop Agent
+2. The installer (`install.py`) will handle all Python package dependencies automatically
 
 ## Common Installation Issues
 
@@ -296,9 +308,9 @@ python install.py
 
 The `--system-site-packages` flag allows access to system-installed packages like `python3-gi`.
 
-## Verifying Installation
+## Verifying System Requirements
 
-After installing system packages, verify key components:
+After installing system packages, you can verify key components are available (Linux only):
 
 ```bash
 # Check Python version
@@ -320,29 +332,7 @@ pkg-config --exists --print-errors glib-2.0 gobject-introspection-1.0 cairo
 python3 -c "import gi; print(gi.__version__)"
 ```
 
-## Next Steps
-
-Once system dependencies are installed:
-
-1. **Run the installer:**
-   ```bash
-   python3 install.py
-   ```
-
-2. **Or manually install in a virtual environment:**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install --upgrade pip
-   pip install -r requirements/linux.txt  # or requirements/windows.txt
-   ```
-
-3. **Run Desktop Agent:**
-   ```bash
-   python3 main.py
-   ```
-
-See [Installation](Installation) for the complete installation guide, or [Getting Started](Getting-Started) for the full setup process.
+Once system requirements are verified, proceed to the [Installation Guide](Installation) for complete installation instructions.
 
 ## Platform Support
 

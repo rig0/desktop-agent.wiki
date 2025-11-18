@@ -28,7 +28,8 @@ The update manager runs as a background thread, periodically checking for new ve
 5. Applies update by copying files (preserves data/ directory)
 6. Updates VERSION file and signature tracking
 7. Makes helper scripts executable (Linux)
-8. Publishes success/failure status via MQTT
+8. Updates pip requirements
+9. Publishes success/failure status via MQTT
 
 ### MQTT Integration
 
