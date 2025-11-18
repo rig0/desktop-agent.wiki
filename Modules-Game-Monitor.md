@@ -1,4 +1,4 @@
-# Game Agent
+# Game Monitor
 
 ## Overview
 An optional module that tracks running games and sends metadata via [MQTT](Modules-MQTT).
@@ -12,9 +12,9 @@ An optional module that tracks running games and sends metadata via [MQTT](Modul
 The relevant `config.ini` section:
 ```ini
 [modules]
-game_agent = true
+game_monitor = true
 
-; Required for game_agent
+; Required for game_monitor
 [igdb]
 client_id = your_igdb_client_id
 token = your_igdb_access_token
@@ -22,12 +22,12 @@ token = your_igdb_access_token
 
 ## IGDB API Key
 
-You need to create an IGDB.com account and fill your API credentials before enabling the game agent.
+You need to create an IGDB.com account and fill your API credentials before enabling the game monitor.
 
 See [IGDB - Account Creation & Authentication](https://api-docs.igdb.com/#authentication)
 
 ## How it works
-1. The game agent polls a file named `current_game` inside `desktop-agent/data/game_agent` for a game name.
+1. The game monitor polls a file named `current_game` inside `desktop-agent/data/game_monitor` for a game name.
 2. Requests game metadata from IGDB's servers.
 3. Caches images and metadata locally for subsequent calls (30 days.)
 4. Serves to Home Assistant via MQTT.

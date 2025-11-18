@@ -63,10 +63,10 @@ Desktop Agent is a lightweight, modular system monitoring tool designed for seam
 ### Reference
 - [Architecture](Architecture) - Technical architecture and design documentation
 - [Modules](Modules) - Overview of available modules
-  - [Desktop Monitor](Modules-Desktop-Agent) - System metrics monitoring
+  - [System Monitor](Modules-System-Monitor) - System metrics monitoring
   - [MQTT](Modules-MQTT) - MQTT communication and topics
-  - [Media Agent](Modules-Media-Agent) - Media playback tracking
-  - [Game Agent](Modules-Game-Agent) - Game monitoring with IGDB
+  - [Media Monitor](Modules-Media-Monitor) - Media playback tracking
+  - [Game Monitor](Modules-Game-Monitor) - Game monitoring with IGDB
   - [Commands](Modules-Commands) - Remote command execution
   - [API](Modules-API) - REST API endpoints
   - [Updates](Modules-Updates) - Automatic update system

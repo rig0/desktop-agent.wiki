@@ -60,7 +60,7 @@ See [System Requirements](System-Requirements#windows) for detailed information.
 
    On first run, Desktop Agent will automatically launch an **interactive configuration wizard** that will:
    - Prompt for MQTT broker connection details
-   - Ask which optional modules to enable (API, Game Agent, Media Agent, etc.)
+   - Ask which optional modules to enable (API, Game Monitor, Media Monitor, etc.)
    - Auto-generate secure API tokens if you enable the REST API
    - Create `data/config.ini` with your settings
    - Continue running Desktop Agent immediately
@@ -68,7 +68,7 @@ See [System Requirements](System-Requirements#windows) for detailed information.
    **Optional - Manual Configuration**: If you prefer, you can create `data/config.ini` manually before first run. See the [Configuration Guide](Configuration) for the complete file format.
 
 > [!NOTE]
-> If you enabled Media Agent, it runs standalone on Windows. Navigate to `modules/` and run `python media_agent.py` in a separate terminal.
+> If you enabled Media Monitor, it runs standalone on Windows. Navigate to `modules/` and run `python media_monitor.py` in a separate terminal.
 
 ### Manual Installation (Windows)
 
@@ -175,7 +175,7 @@ See [System Requirements](System-Requirements) for complete details and other di
 
    On first run, Desktop Agent will automatically launch an **interactive configuration wizard** that will:
    - Prompt for MQTT broker connection details
-   - Ask which optional modules to enable (API, Game Agent, Media Agent, etc.)
+   - Ask which optional modules to enable (API, Game Monitor, Media Monitor, etc.)
    - Auto-generate secure API tokens if you enable the REST API
    - Create `data/config.ini` with your settings
    - Continue running Desktop Agent immediately
@@ -276,7 +276,7 @@ Check the logs in `data/` directory if you encounter issues.
 
 ### Next Steps
 
-1. **Configure optional modules**: See [Configuration](Configuration) to enable Media Agent, Game Agent, Commands, API, or Updates modules.
+1. **Configure optional modules**: See [Configuration](Configuration) to enable Media Monitor, Game Monitor, Commands, API, or Updates modules.
 
 2. **Set up autostart**: Configure Desktop Agent to start automatically on boot. See [System Services](System-Services).
 

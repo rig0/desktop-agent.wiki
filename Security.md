@@ -218,17 +218,17 @@ Use this checklist when deploying Desktop Agent:
 - Use HTTPS in production
 - See [API Module](Modules-API)
 
-### Game Agent
+### Game Monitor
 - Requires IGDB API credentials
 - No significant security risk
 - Credentials stored in config file
-- See [Game Agent](Modules-Game-Agent)
+- See [Game Monitor](Modules-Game-Monitor)
 
-### Media Agent
+### Media Monitor
 - Monitors local media playback only
 - No network exposure
 - No significant security risk
-- See [Media Agent](Modules-Media-Agent)
+- See [Media Monitor](Modules-Media-Monitor)
 
 ### Updates Module
 - Downloads code from GitHub

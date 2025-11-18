@@ -139,7 +139,7 @@ Responsible for gathering data without any publishing logic.
 
 Publishes collected data to MQTT at regular intervals.
 
-**desktop.py** - System Monitoring
+**system.py** - System Monitoring
 - Periodically collects system information
 - Publishes to MQTT topics
 - Manages HA discovery for system sensors
@@ -374,11 +374,11 @@ retained: true
    - [updates]: interval, channel, auto_install
 
 3. Conditional (required if module enabled):
-   - [igdb]: client_id, token (if game_agent enabled)
+   - [igdb]: client_id, token (if game_monitor enabled)
    - [api]: auth_token (recommended if api enabled)
 
 4. Feature flags:
-   - [modules]: api, commands, media_agent, game_agent, updates
+   - [modules]: api, commands, media_monitor, game_monitor, updates
 ```
 
 ## MQTT Topics Structure
@@ -487,7 +487,7 @@ Example sensor topics:
 **Fail Fast**: Critical errors stop application
 - Missing configuration
 - MQTT connection failure (after retries)
-- Invalid IGDB credentials (if game_agent enabled)
+- Invalid IGDB credentials (if game_monitor enabled)
 
 **Graceful Degradation**: Non-critical errors logged but don't stop app
 - Individual sensor read failures
@@ -586,9 +586,9 @@ def test_format_bytes():
 
 **Monitor Testing**: Test with mock MessageBroker
 ```python
-def test_desktop_monitor():
+def test_system_monitor():
     broker = MockMessageBroker()
-    monitor = DesktopMonitor(collector, broker, ...)
+    monitor = SystemMonitor(collector, broker, ...)
     monitor.publish_once()
     assert broker.published_topics['system/state'] == 'online'
 ```

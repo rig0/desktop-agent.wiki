@@ -2,13 +2,13 @@
 
 ## Windows
 
-On windows, we need to run the Desktop Agent and Media Agent separately.
+On windows, we need to run the Desktop Agent and Media Monitor separately.
 
 - **Desktop Agent**: Can run **whether the user is logged in or not**.  This runs in the background and prevents a console window from appearing on every update.
 
-- **Media Agent**: Must run **after login** because it interacts with the user session.  If you run as background, it won't know what's playing.
+- **Media Monitor**: Must run **after login** because it interacts with the user session.  If you run as background, it won't know what's playing.
 
-You can use **Task Scheduler** to have the Desktop Agent and Media Agent start automatically.
+You can use **Task Scheduler** to have the Desktop Agent and Media Monitor start automatically.
 
 ### Desktop Agent
 
@@ -30,12 +30,12 @@ You can use **Task Scheduler** to have the Desktop Agent and Media Agent start a
 5. Save and provide your Windows password if prompted.
 
 
-### Media Agent
+### Media Monitor
 
 1. Open **Task Scheduler** → **Create Task**.
 
 2. Under **General**:
-   - Name: `Media Agent`
+   - Name: `Media Monitor`
    - Run only when user is logged on
 
 3. Under **Triggers**:
@@ -44,7 +44,7 @@ You can use **Task Scheduler** to have the Desktop Agent and Media Agent start a
 4. Under **Actions**:
    - New → Action: `Start a program`
    - Program/script: `python`
-   - Add arguments: `C:\Path\To\media_agent.py`
+   - Add arguments: `C:\Path\To\media_monitor.py`
    - Start in: `C:\Path\To\`
 
 5. Save.

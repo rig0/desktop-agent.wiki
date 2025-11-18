@@ -18,12 +18,12 @@
 - [**Modules Overview**](Modules)
 
 ### Modules
-- [**Desktop Monitor**](Modules-Desktop-Agent)
+- [**System Monitor**](Modules-System-Monitor)
 - [**MQTT**](Modules-MQTT)
 - [**API**](Modules-API)
 - [**Commands**](Modules-Commands)
-- [**Media Agent**](Modules-Media-Agent)
-- [**Game Agent**](Modules-Game-Agent)
+- [**Media Monitor**](Modules-Media-Monitor)
+- [**Game Monitor**](Modules-Game-Monitor)
 - [**Updates**](Modules-Updates)
 
 ### Reference

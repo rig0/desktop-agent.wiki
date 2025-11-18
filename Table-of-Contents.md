@@ -32,7 +32,7 @@ Complete index of all Desktop Agent documentation, organized by topic.
 - [**Troubleshooting**](Troubleshooting) - Comprehensive troubleshooting guide with:
   - General troubleshooting steps
   - Connection issues (MQTT broker, network problems)
-  - Module-specific issues (Desktop Monitor, Game Agent, Media Agent, Commands, API, Updates)
+  - Module-specific issues (System Monitor, Game Monitor, Media Monitor, Commands, API, Updates)
   - Platform-specific problems (Linux and Windows)
   - Diagnostic information to gather when seeking help
 
@@ -57,7 +57,7 @@ Complete index of all Desktop Agent documentation, organized by topic.
 - [**Modules**](Modules) - Overview of all available modules with descriptions and default states
 
 ### Core Modules (Always Enabled)
-- [**Desktop Monitor**](Modules-Desktop-Agent) - System metrics monitoring
+- [**System Monitor**](Modules-System-Monitor) - System metrics monitoring
   - CPU, memory, disk, network metrics
   - GPU usage and temperature monitoring
   - Hardware temperature sensors
@@ -89,13 +89,13 @@ Complete index of all Desktop Agent documentation, organized by topic.
   - Example requests and responses
 
 #### Media & Entertainment
-- [**Media Agent**](Modules-Media-Agent) - Media playback tracking
+- [**Media Monitor**](Modules-Media-Monitor) - Media playback tracking
   - Browser and media player monitoring
   - Metadata and thumbnail support
   - Platform-specific features (MPRIS on Linux, Windows Media Control)
   - Custom thumbnail configuration
 
-- [**Game Agent**](Modules-Game-Agent) - Game monitoring with IGDB integration
+- [**Game Monitor**](Modules-Game-Monitor) - Game monitoring with IGDB integration
   - Running game detection
   - IGDB metadata (cover art, artwork, screenshots)
   - Playtime tracking
@@ -126,12 +126,12 @@ Complete index of all Desktop Agent documentation, organized by topic.
 
 ### Module Configuration
 Each module page includes a dedicated Configuration section:
-- Desktop Monitor: [Configuration](Modules-Desktop-Agent#configuration)
+- System Monitor: [Configuration](Modules-System-Monitor#configuration)
 - MQTT: [Configuration](Modules-MQTT#configuration)
 - API: [Configuration](Modules-API#configuration)
 - Commands: [Configuration](Modules-Commands#configuration)
-- Media Agent: [Configuration](Modules-Media-Agent#configuration)
-- Game Agent: [Configuration](Modules-Game-Agent#configuration)
+- Media Monitor: [Configuration](Modules-Media-Monitor#configuration)
+- Game Monitor: [Configuration](Modules-Game-Monitor#configuration)
 - Updates: [Configuration](Modules-Updates#configuration)
 
 ## Home Assistant Integration
@@ -221,8 +221,8 @@ Covered throughout the documentation:
 | Install Desktop Agent | [Installation](Installation) |
 | Configure MQTT broker | [Configuration](Configuration#mqtt) |
 | Enable automatic updates | [Updates Module](Modules-Updates) |
-| Set up game monitoring | [Game Agent](Modules-Game-Agent) |
-| Track media playback | [Media Agent](Modules-Media-Agent) |
+| Set up game monitoring | [Game Monitor](Modules-Game-Monitor) |
+| Track media playback | [Media Monitor](Modules-Media-Monitor) |
 | Execute remote commands | [Commands Module](Modules-Commands) |
 | Access via REST API | [API Module](Modules-API) |
 | Start on boot | [System Services](System-Services) |
@@ -253,12 +253,12 @@ Covered throughout the documentation:
 
 ### Modules
 - [Modules Overview](Modules)
-- [Desktop Monitor](Modules-Desktop-Agent)
+- [System Monitor](Modules-System-Monitor)
 - [MQTT](Modules-MQTT)
 - [API](Modules-API)
 - [Commands](Modules-Commands)
-- [Media Agent](Modules-Media-Agent)
-- [Game Agent](Modules-Game-Agent)
+- [Media Monitor](Modules-Media-Monitor)
+- [Game Monitor](Modules-Game-Monitor)
 - [Updates](Modules-Updates)
 
 ### Meta

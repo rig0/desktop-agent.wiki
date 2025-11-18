@@ -43,8 +43,8 @@ Lower values = more frequent updates = higher resource usage.
 All data is stored in the `data/` directory within your Desktop Agent installation:
 - `data/config.ini` - Main configuration
 - `data/commands.ini` - Command definitions
-- `data/game_agent/` - Game data and cache
-- `data/media_agent/` - Media thumbnails
+- `data/game_monitor/` - Game data and cache
+- `data/media_monitor/` - Media thumbnails
 - Log files
 
 ### Can I run Desktop Agent in a container?
@@ -60,18 +60,18 @@ Note: Media monitoring may require additional setup to access user session.
 
 ### Which modules should I enable?
 
-Start with the default Desktop Monitor and MQTT modules. Enable optional modules based on your needs:
-- **Media Agent**: If you want media playback tracking
-- **Game Agent**: If you want game monitoring (requires IGDB API key)
+Start with the default System Monitor and MQTT modules. Enable optional modules based on your needs:
+- **Media Monitor**: If you want media playback tracking
+- **Game Monitor**: If you want game monitoring (requires IGDB API key)
 - **Commands**: If you need remote command execution
 - **API**: If you want REST API access
 - **Updates**: If you want automatic updates
 
 ### How does game detection work?
 
-Game detection requires helper scripts that write the game name to a file (`data/game_agent/current_game`). Desktop Agent monitors this file and fetches metadata from IGDB when a game is detected.
+Game detection requires helper scripts that write the game name to a file (`data/game_monitor/current_game`). Desktop Agent monitors this file and fetches metadata from IGDB when a game is detected.
 
-Currently, helper scripts are provided for Lutris on Linux. See [Game Agent](Modules-Game-Agent) for setup instructions.
+Currently, helper scripts are provided for Lutris on Linux. See [Game Monitor](Modules-Game-Monitor) for setup instructions.
 
 ### Can I add custom commands?
 
@@ -120,7 +120,7 @@ See [Updates Module](Modules-Updates) for channel details.
 
 ### Can I disable certain sensors?
 
-Currently, all available sensors are published when the Desktop Monitor is enabled. Future versions may add sensor-level configuration.
+Currently, all available sensors are published when the System Monitor is enabled. Future versions may add sensor-level configuration.
 
 ## Troubleshooting
 
@@ -158,7 +158,7 @@ See [Commands Module](Modules-Commands) troubleshooting section.
 4. IGDB API rate limiting (wait and retry)
 5. Network connectivity issues
 
-See [Game Agent](Modules-Game-Agent) for helper script setup.
+See [Game Monitor](Modules-Game-Monitor) for helper script setup.
 
 ### High CPU or memory usage
 

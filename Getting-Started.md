@@ -52,7 +52,7 @@ After installation, run Desktop Agent to launch the interactive configuration wi
 On first run, Desktop Agent will:
 - **Launch an interactive configuration wizard** that guides you through setup
 - Prompt for MQTT broker connection details (hostname, port, credentials)
-- Ask which optional modules you want to enable (API, Game Agent, Media Agent, etc.)
+- Ask which optional modules you want to enable (API, Game Monitor, Media Monitor, etc.)
 - Auto-generate secure API tokens if you enable the REST API
 - Create `data/config.ini` with your settings
 
@@ -82,8 +82,8 @@ Once configured, Desktop Agent will:
 
 Desktop Agent includes several optional modules you can enable:
 
-- **[Media Agent](Modules-Media-Agent)** - Track media playback across your system
-- **[Game Agent](Modules-Game-Agent)** - Monitor running games with metadata
+- **[Media Monitor](Modules-Media-Monitor)** - Track media playback across your system
+- **[Game Monitor](Modules-Game-Monitor)** - Monitor running games with metadata
 - **[Commands](Modules-Commands)** - Execute predefined commands remotely
 - **[API](Modules-API)** - Access system data via REST endpoints
 - **[Updates](Modules-Updates)** - Enable automatic updates

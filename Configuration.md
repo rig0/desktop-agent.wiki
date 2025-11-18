@@ -7,8 +7,8 @@ Example:
 ```plaintext
 Agent/
 └── data/
-    ├── media_agent/
-    ├── game_agent/
+    ├── media_monitor/
+    ├── game_monitor/
     ├── updater/
     ├── config.ini
     └── commands.ini
@@ -61,14 +61,14 @@ connection_timeout = 30
 ; [modules] - Enable/disable optional features
 ; api = Enable REST API server (default: false)
 ; commands = Enable MQTT command execution (default: false)
-; media_agent = Enable media monitoring (default: false)
-; game_agent = Enable game monitoring (default: false)
+; media_monitor = Enable media monitoring (default: false)
+; game_monitor = Enable game monitoring (default: false)
 ; updates = Enable automatic update checks (default: false)
 [modules]
 api = false
 commands = false
-media_agent = false
-game_agent = false
+media_monitor = false
+game_monitor = false
 updates = false
 
 ; [api] - REST API configuration (if enabled)
@@ -99,7 +99,7 @@ interval = 3600
 auto_install = false
 channel = beta
 
-; [igdb] - IGDB API credentials (required for game_agent)
+; [igdb] - IGDB API credentials (required for game_monitor)
 ; client_id = IGDB API client ID
 ; token = IGDB API access token (not client secret!)
 ;
@@ -135,8 +135,8 @@ Enable or disable optional features. All modules are disabled by default.
 
 - **api**: Enable REST API server for HTTP access to system data and commands
 - **commands**: Enable remote command execution via MQTT or API
-- **media_agent**: Enable media playback monitoring
-- **game_agent**: Enable game monitoring with IGDB metadata
+- **media_monitor**: Enable media playback monitoring
+- **game_monitor**: Enable game monitoring with IGDB metadata
 - **updates**: Enable automatic update checks and installation
 
 #### [api] - OPTIONAL
@@ -169,8 +169,8 @@ Configuration for the automatic update system (only used if `updates` module is 
 - **beta**: Pre-release candidates (mostly stable, new features) - recommended for most users
 - **nightly**: Development builds (may have bugs) - for developers only
 
-#### [igdb] - REQUIRED FOR GAME AGENT
-IGDB API credentials for game metadata. Only required if `game_agent` module is enabled.
+#### [igdb] - REQUIRED FOR GAME MONITOR
+IGDB API credentials for game metadata. Only required if `game_monitor` module is enabled.
 
 - **client_id**: Your IGDB API client ID
 - **token**: Your IGDB API access token (NOT the client secret!)

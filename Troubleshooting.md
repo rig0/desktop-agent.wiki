@@ -94,7 +94,7 @@ Before diving into specific issues, try these general steps:
 
 ## Module-Specific Issues
 
-### Desktop Monitor Not Publishing Data
+### System Monitor Not Publishing Data
 
 **Symptoms**:
 - No sensor updates in Home Assistant
@@ -121,7 +121,7 @@ Before diving into specific issues, try these general steps:
    - Note any platform-specific errors
    - Check for missing dependencies
 
-### Game Agent Not Detecting Games
+### Game Monitor Not Detecting Games
 
 **Symptoms**:
 - Game state always shows "idle"
@@ -142,15 +142,15 @@ Before diving into specific issues, try these general steps:
 2. **Check helper scripts are configured**
    - Lutris Native: Verify pre-launch/post-exit scripts are set
    - Lutris Steam Proton: Use the steam tracker script
-   - See [Game Agent](Modules-Game-Agent) for setup
+   - See [Game Monitor](Modules-Game-Monitor) for setup
 
 3. **Verify `current_game` file is being updated**
    ```bash
    # Check if file exists and is writable
-   ls -l ~/DesktopAgent/data/game_agent/current_game
+   ls -l ~/DesktopAgent/data/game_monitor/current_game
 
    # Monitor file for changes
-   watch cat ~/DesktopAgent/data/game_agent/current_game
+   watch cat ~/DesktopAgent/data/game_monitor/current_game
    ```
 
 4. **Check IGDB API rate limits**
@@ -163,7 +163,7 @@ Before diving into specific issues, try these general steps:
    - Check logs for search results
    - Try exact game title from IGDB
 
-### Media Agent Not Detecting Playback
+### Media Monitor Not Detecting Playback
 
 **Symptoms**:
 - Media state always shows "idle"
@@ -175,7 +175,7 @@ Before diving into specific issues, try these general steps:
 1. **Verify module is enabled**
    ```ini
    [modules]
-   media_agent = true
+   media_monitor = true
    ```
 
 2. **Platform-specific checks**:
@@ -197,7 +197,7 @@ Before diving into specific issues, try these general steps:
 
 3. **Check session access**
    - Media monitoring requires access to user session
-   - On Windows, Media Agent must run after login
+   - On Windows, Media Monitor must run after login
    - See [System Services](System-Services) for setup
 
 4. **Review logs for media detection errors**
@@ -363,10 +363,10 @@ ls -l /etc/systemd/system/desktop-agent.service
 **Task Scheduler task not running**:
 - Verify Python is in PATH
 - Check task runs whether user is logged in (Desktop Agent)
-- Ensure task runs only when logged in (Media Agent)
+- Ensure task runs only when logged in (Media Monitor)
 - Review Task Scheduler history
 
-**Media Agent not working**:
+**Media Monitor not working**:
 - Must run after user login
 - Requires Windows 10 1903 or later
 - Test with Windows Media integration-compatible app
