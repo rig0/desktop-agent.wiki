@@ -26,6 +26,22 @@ The relevant `config.ini` section:
 media_monitor = true
 ```
 
+## MQTT Topics
+
+**Data Topics:**
+- `desktop/<device_id>/media/state` — Playback state (`playing`, `paused`, `idle`)
+- `desktop/<device_id>/media/attrs` — JSON metadata (title, artist, album, status)
+- `desktop/<device_id>/media/thumbnail` — Binary image data (album/media artwork)
+- `desktop/<device_id>/availability` — Online/offline status
+
+**Home Assistant Discovery:**
+- `homeassistant/sensor/<device_id>/media_status/config` — Media status sensor
+- `homeassistant/camera/<device_id>/media_thumbnail/config` — Thumbnail camera entity
+
+The media sensor includes JSON attributes with detailed metadata, while the thumbnail is exposed as a camera entity in Home Assistant.
+
+See [MQTT](Modules-MQTT) for more details about topic structure and discovery.
+
 ## Custom thumbnail
 To add a custom thumbnail for media without one:
 - Create a folder in the `data` directory named `media_monitor`

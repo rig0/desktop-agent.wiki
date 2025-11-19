@@ -57,7 +57,7 @@ Key architectural decisions and their reasoning:
 ┌─────────────────────────────────────────────────────────────┐
 │                    Monitoring Layer                         │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐       │
-│  │   Desktop    │  │     Game     │  │    Media     │       │
+│  │    System    │  │     Game     │  │    Media     │       │
 │  │   Monitor    │  │   Monitor    │  │   Monitor    │       │
 │  └──────────────┘  └──────────────┘  └──────────────┘       │
 │         │                  │                  │             │
@@ -216,14 +216,16 @@ Shared utilities used across multiple modules.
 
 ### System Monitoring Flow
 ```
-1. Desktop Monitor (thread) starts
+1. System Monitor (thread) starts
 2. Every N seconds (PUBLISH_INT):
    a. Calls SystemInfoCollector.collect()
    b. Receives system metrics dictionary
    c. Publishes combined JSON to status topic
-   d. Publishes each metric to individual state topics
-   e. Updates HA discovery for dynamic sensors if needed
+   d. Updates HA discovery for dynamic sensors if needed
 3. Repeat until stop signal received
+
+All system sensors extract their values from the combined JSON
+using Home Assistant value templates ({{ value_json.cpu_usage }})
 ```
 
 ### Game Monitoring Flow
@@ -283,7 +285,7 @@ Desktop Agent uses multiple daemon threads for concurrent operations:
 ```
 Main Thread
 ├── MQTT Client Loop (paho-mqtt background thread)
-├── Desktop Monitor Thread
+├── System Monitor Thread
 ├── Game Monitor Thread (if enabled)
 ├── Media Monitor Thread (if enabled)
 ├── API Server Thread (if enabled)
@@ -353,8 +355,8 @@ retained: true
 1. Application starts
 2. Check for data/config.ini
 3. If missing:
-   - Copy resources/config_example.ini
-   - Exit with instructions
+   - Start config wizard
+   - Continue loading app
 4. If exists:
    - Parse INI file
    - Validate required sections
@@ -383,12 +385,11 @@ retained: true
 
 ## MQTT Topics Structure
 
-### Topic Hierarchy
+### Data Topic Hierarchy
 ```
 desktop/{device_id}/
 ├── availability                    # Online/offline (LWT)
 ├── status                          # Combined JSON with all system metrics
-├── <sensor>/state                  # Individual sensor states (cpu_usage, memory_usage, etc.)
 ├── game/
 │   ├── state                      # Game state (playing/idle)
 │   ├── attrs                      # Game metadata (JSON)
@@ -405,27 +406,43 @@ desktop/{device_id}/
     └── install                    # Install trigger (empty payload)
 ```
 
-### Desktop Monitor Publishing
+### Home Assistant Discovery Topics
+```
+homeassistant/
+├── sensor/{device_id}/
+│   ├── hostname/config            # System sensors
+│   ├── cpu_usage/config
+│   ├── memory_usage/config
+│   ├── disk_usage/config
+│   ├── gpu0_temperature_c/config  # (dynamic)
+│   ├── media_status/config        # Media sensor
+│   └── game_status/config         # Game sensor
+└── camera/{device_id}/
+    ├── media_thumbnail/config     # Media camera
+    ├── game_cover/config          # Game cameras
+    └── game_artwork/config
+```
 
-The Desktop Monitor publishes system metrics using dual-publishing for backwards compatibility:
+### System Monitor Publishing
 
-1. **Combined JSON** (`status`): All system metrics in a single JSON payload
-2. **Individual states** (`<sensor>/state`): Each metric published to its own topic
+The System Monitor publishes system metrics as a single combined JSON payload:
 
-Example sensor topics:
-- `desktop/{device_id}/cpu_usage/state`
-- `desktop/{device_id}/memory_usage/state`
-- `desktop/{device_id}/disk_usage/state`
-- `desktop/{device_id}/gpu0_temperature_c/state`
+**Data Topic**: `desktop/{device_id}/status` - All system metrics in one JSON message
+
+All system sensors use Home Assistant MQTT discovery with value templates to extract their specific values from the combined JSON payload. For example:
+- CPU Usage sensor uses: `{{ value_json.cpu_usage }}`
+- Memory Usage sensor uses: `{{ value_json.memory_usage }}`
+- GPU Temperature sensor uses: `{{ value_json.gpu0_temperature_c }}`
+
+This ensures atomic updates where all sensor values come from the same snapshot, eliminating race conditions and reducing MQTT message volume by ~93%.
 
 ### Topic Payload Types
 
-**State Topics** (simple strings or values):
+**State Topics**:
 - `availability`: "online" | "offline"
-- `status`: JSON with all system metrics
-- `<sensor>/state`: Individual sensor value
+- `status`: JSON object with all system metrics
 - `game/state`: "playing" | "idle"
-- `media/state`: "playing" | "paused" | "stopped" | "idle"
+- `media/state`: "playing" | "paused" | "idle"
 
 **Attribute Topics** (JSON):
 - `game/attrs`: Game metadata dictionary
@@ -513,10 +530,11 @@ All errors logged with appropriate levels:
 ### Efficiency
 
 1. **Polling Intervals**: Configurable to balance freshness vs load
-2. **Data Caching**: Game metadata and artwork cached
-3. **Conditional Publishing**: Only publish when data changes (game/media)
-4. **Lazy Loading**: Modules only loaded when enabled
-5. **Thread Isolation**: Independent threads prevent blocking
+2. **Atomic Updates**: System sensors publish as single JSON message (~93% reduction in MQTT messages)
+3. **Data Caching**: Game metadata and artwork cached
+4. **Conditional Publishing**: Only publish when data changes (game/media)
+5. **Lazy Loading**: Modules only loaded when enabled
+6. **Thread Isolation**: Independent threads prevent blocking
 
 ### Resource Usage
 

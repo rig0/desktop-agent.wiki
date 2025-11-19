@@ -35,6 +35,23 @@ See [IGDB - Account Creation & Authentication](https://api-docs.igdb.com/#authen
 > [!IMPORTANT]
 > The `current_game` file needs to be updated with the game name on launch and cleared when the game closes. This requires helper scripts - see below for Lutris integration.
 
+## MQTT Topics
+
+**Data Topics:**
+- `desktop/<device_id>/game/state` — Game session state (`playing`, `idle`)
+- `desktop/<device_id>/game/attrs` — JSON metadata (name, summary, genres, rating, release date, etc.)
+- `desktop/<device_id>/game/cover` — Binary image data (game cover art)
+- `desktop/<device_id>/game/artwork` — Binary image data (game artwork/screenshot)
+- `desktop/<device_id>/availability` — Online/offline status
+
+**Home Assistant Discovery:**
+- `homeassistant/sensor/<device_id>/game_status/config` — Game status sensor
+- `homeassistant/camera/<device_id>/game_cover/config` — Cover art camera entity
+- `homeassistant/camera/<device_id>/game_artwork/config` — Artwork camera entity
+
+The game sensor includes JSON attributes with detailed metadata from IGDB, while both cover and artwork images are exposed as separate camera entities in Home Assistant.
+
+See [MQTT](Modules-MQTT) for more details about topic structure and discovery.
 
 ## Helper scripts
 I currently provide some scripts to use with Lutris on Linux. Lutris provides a `$GAME_NAME` environment variable we use to detect the running game.
