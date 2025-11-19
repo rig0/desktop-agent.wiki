@@ -14,8 +14,9 @@
 
 ### Core Concepts
 - [**Architecture**](Architecture)
-- [**Security**](Security)
 - [**Modules Overview**](Modules)
+- [**Security**](Security)
+- [**Unit Testing**](Unit-Testing)
 
 ### Modules
 - [**System Monitor**](Modules-System-Monitor)

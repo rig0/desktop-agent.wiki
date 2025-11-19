@@ -51,6 +51,15 @@ Complete index of all Desktop Agent documentation, organized by topic.
   - API authentication
   - Network security recommendations
 
+### Development
+- [**Unit Testing**](Unit-Testing) - Unit test suite and testing practices
+  - Quick start guide
+  - Test organization
+  - What's tested and what's not
+  - Running tests locally and in CI/CD
+  - Writing new tests
+  - Best practices
+
 ## Modules
 
 ### Module Overview
@@ -190,6 +199,7 @@ Covered throughout the documentation:
 **Developers:**
 - [Architecture](Architecture) - Technical design
 - [Security](Security) - Security model
+- [Unit Testing](Unit-Testing) - Testing guide
 - Module documentation - Implementation details
 
 ### By Topic
@@ -212,6 +222,7 @@ Covered throughout the documentation:
 **Technical:**
 - [Architecture](Architecture)
 - [Security](Security)
+- [Unit Testing](Unit-Testing)
 
 ## Quick Links by Task
 
@@ -232,6 +243,8 @@ Covered throughout the documentation:
 | Monitor multiple PCs | [FAQ](FAQ#can-i-monitor-multiple-pcs) |
 | Create Home Assistant automations | [FAQ](FAQ#how-do-i-create-automations-with-desktop-agent) |
 | Understand the architecture | [Architecture](Architecture) |
+| Run unit tests | [Unit Testing](Unit-Testing) |
+| Write new tests | [Unit Testing](Unit-Testing#writing-tests) |
 
 ## All Pages
 
@@ -250,6 +263,7 @@ Covered throughout the documentation:
 ### Technical
 - [Architecture](Architecture)
 - [Security](Security)
+- [Unit Testing](Unit-Testing)
 
 ### Modules
 - [Modules Overview](Modules)
