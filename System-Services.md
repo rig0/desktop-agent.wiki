@@ -23,9 +23,9 @@ You can use **Task Scheduler** to have the Desktop Agent and Media Monitor start
 
 4. Under **Actions**:
    - New → Action: `Start a program`
-   - Program/script: `python`
-   - Add arguments: `C:\Path\To\desktop_agent.py`
-   - Start in: `C:\Path\To\`
+   - Program/script: `pythonw.exe`
+   - Add arguments: `C:\Path\To\desktop-agent\main.py`
+   - Start in: `C:\Path\To\desktop-agent\`
 
 5. Save and provide your Windows password if prompted.
 
@@ -43,16 +43,16 @@ You can use **Task Scheduler** to have the Desktop Agent and Media Monitor start
 
 4. Under **Actions**:
    - New → Action: `Start a program`
-   - Program/script: `python`
-   - Add arguments: `C:\Path\To\media_monitor.py`
-   - Start in: `C:\Path\To\`
+   - Program/script: `pythonw.exe`
+   - Add arguments: `C:\Path\To\desktop-agent\helpers\windows_media_monitor.py`
+   - Start in: `C:\Path\To\desktop-agent\`
 
 5. Save.
 
 
 ### Notes
 
-- Replace `C:\Path\To\` with the actual folder where your scripts reside.   
+- Replace `C:\Path\To\desktop-agent\` with the actual path to your Desktop Agent installation folder (e.g., `C:\Users\YourName\desktop-agent\`).   
 
 ---
 

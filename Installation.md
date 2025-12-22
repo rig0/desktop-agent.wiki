@@ -70,7 +70,7 @@ See [System Requirements](System-Requirements#windows) for detailed information 
    **Optional - Manual Configuration**: If you prefer, you can create `data/config.ini` manually before first run. See the [Configuration Guide](Configuration) for the complete file format.
 
 > [!NOTE]
-> If you enabled Media Monitor, it runs standalone on Windows. Navigate to `modules/` and run `python media_monitor.py` in a separate terminal.
+> If you enabled Media Monitor, it runs standalone on Windows. Run `python helpers/windows_media_monitor.py` in a separate terminal or configure it to start automatically via Task Scheduler (see [System Services](System-Services)).
 
 ### Manual Installation (Windows)
 
